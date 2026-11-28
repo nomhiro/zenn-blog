@@ -1,5 +1,5 @@
 ---
-title: "Surface Laptop Ultraを手に入れたら、圏外の現場で一日中聞いてくれる「現場手帳」を作りたい"
+title: "圏外の建設現場で一日中聞いてくれる「現場手帳」　～ローカルLLMとクラウドAIのハイブリッド構成～"
 emoji: "🦺"
 type: "tech"
 topics: ["llm", "localllm", "foundrylocal", "typescript", "hono"]
