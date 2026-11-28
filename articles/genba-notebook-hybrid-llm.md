@@ -3,7 +3,7 @@ title: "圏外の建設現場で一日中聞いてくれる「現場手帳」　
 emoji: "🦺"
 type: "tech"
 topics: ["llm", "localllm", "foundrylocal", "typescript", "hono"]
-published: false
+published: true
 ---
 
 ![](/images/genba-notebook-hybrid-llm/thumbnail.png)
