@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #fff; }
+  svg { display: block; margin: 0 0 40px 0; background: #fff; }
+  text { font-family: 'Klee One', 'BIZ UDPGothic', sans-serif; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+<script>
+const C = {
+  ink: '#1d2b4f', gray: '#5f6b7a', line: '#33415c',
+  green: '#2e7d5b', greenBg: '#e3f3ea',
+  violet: '#6b4fa0', violetBg: '#ece6f6',
+  red: '#b3324b', redBg: '#fbe6ea',
+  amber: '#a8651a', amberBg: '#fbeedb',
+  sign: '#d99a00', signBg: '#fff1bf',
+  blueBg: '#e4ecf7', paper: '#f6f4ee', white: '#ffffff',
+};
+const NS = 'http://www.w3.org/2000/svg';
+let svg, rc, seed = 1;
+
+function fig(id, w, h, draw) {
+  svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('id', id);
+  svg.setAttribute('width', w);
+  svg.setAttribute('height', h);
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  document.body.appendChild(svg);
+  rc = rough.svg(svg);
+  seed = id.length * 7 + 3;
+  const bg = document.createElementNS(NS, 'rect');
+  bg.setAttribute('width', w); bg.setAttribute('height', h); bg.setAttribute('fill', '#fff');
+  svg.appendChild(bg);
+  draw();
+}
+const opt = (o = {}) => ({ roughness: 1.3, bowing: 1.2, strokeWidth: 2.4, stroke: C.line, seed: seed++, ...o });
+function box(x, y, w, h, o = {}) {
+  const fill = o.fill ?? C.white;
+  svg.appendChild(rc.rectangle(x, y, w, h, opt({ fill, fillStyle: 'solid', stroke: o.stroke ?? C.line, strokeWidth: o.strokeWidth ?? 2.4, strokeLineDash: o.dash })));
+}
+function oval(cx, cy, w, h, o = {}) {
+  svg.appendChild(rc.ellipse(cx, cy, w, h, opt({ fill: o.fill ?? C.white, fillStyle: 'solid', stroke: o.stroke ?? C.line })));
+}
+function line(x1, y1, x2, y2, o = {}) {
+  svg.appendChild(rc.line(x1, y1, x2, y2, opt({ stroke: o.stroke ?? C.line, strokeWidth: o.strokeWidth ?? 2.4, strokeLineDash: o.dash })));
+}
+function arrow(x1, y1, x2, y2, o = {}) {
+  line(x1, y1, x2, y2, o);
+  const a = Math.atan2(y2 - y1, x2 - x1), s = o.head ?? 16;
+  line(x2, y2, x2 - s * Math.cos(a - 0.45), y2 - s * Math.sin(a - 0.45), o);
+  line(x2, y2, x2 - s * Math.cos(a + 0.45), y2 - s * Math.sin(a + 0.45), o);
+}
+function curve(points, o = {}) {
+  svg.appendChild(rc.curve(points, opt({ stroke: o.stroke ?? C.line, strokeWidth: o.strokeWidth ?? 2.4 })));
+  if (o.arrow !== false) {
+    const [x1, y1] = points[points.length - 2], [x2, y2] = points[points.length - 1];
+    const a = Math.atan2(y2 - y1, x2 - x1), s = 16;
+    line(x2, y2, x2 - s * Math.cos(a - 0.45), y2 - s * Math.sin(a - 0.45), o);
+    line(x2, y2, x2 - s * Math.cos(a + 0.45), y2 - s * Math.sin(a + 0.45), o);
+  }
+}
+function text(x, y, str, o = {}) {
+  const t = document.createElementNS(NS, 'text');
+  const size = o.size ?? 28;
+  t.setAttribute('x', x); t.setAttribute('y', y);
+  t.setAttribute('font-size', size);
+  t.setAttribute('font-weight', o.bold ? 600 : 400);
+  t.setAttribute('fill', o.fill ?? C.ink);
+  t.setAttribute('text-anchor', o.anchor ?? 'start');
+  const lines = String(str).split('\n');
+  lines.forEach((l, i) => {
+    const s = document.createElementNS(NS, 'tspan');
+    s.setAttribute('x', x);
+    s.setAttribute('dy', i === 0 ? 0 : size * (o.leading ?? 1.45));
+    s.textContent = l;
+    t.appendChild(s);
+  });
+  svg.appendChild(t);
+}
+/** 枠と、その中の見出し・本文 */
+function card(x, y, w, h, title, body, o = {}) {
+  box(x, y, w, h, o);
+  if (o.bar) { const b = document.createElementNS(NS, 'rect'); b.setAttribute('x', x + 3); b.setAttribute('y', y + 3); b.setAttribute('width', 9); b.setAttribute('height', h - 6); b.setAttribute('fill', o.bar); svg.appendChild(b); }
+  const pad = o.bar ? 30 : 22;
+  text(x + pad, y + 42, title, { size: o.titleSize ?? 28, bold: true, fill: o.titleFill ?? C.ink });
+  if (body) text(x + pad, y + 42 + (o.gap ?? 42), body, { size: o.bodySize ?? 24, fill: o.bodyFill ?? C.gray });
+}
+function tag(x, y, label, color, bg, w) {
+  const width = w ?? label.length * 26 + 28;
+  box(x, y, width, 44, { fill: bg, stroke: color, strokeWidth: 2 });
+  text(x + width / 2, y + 31, label, { size: 24, bold: true, fill: color, anchor: 'middle' });
+  return width;
+}
+
+// ---------------------------------------------------------------- 1. 会議をまたぐ循環
+fig('fig-loop', 1200, 900, () => {
+  text(600, 60, '会議のたびに、台帳が次の会議の土台になる', { size: 36, bold: true, anchor: 'middle' });
+
+  // 台帳（中央）
+  box(380, 330, 440, 250, { fill: C.paper, strokeWidth: 3 });
+  text(600, 385, 'プロジェクトの台帳', { size: 34, bold: true, anchor: 'middle' });
+  tag(410, 415, '決定事項', C.green, C.greenBg, 180);
+  tag(610, 415, '未決事項', C.violet, C.violetBg, 180);
+  tag(410, 480, 'リスク', C.red, C.redBg, 180);
+  tag(610, 480, '宿題', C.amber, C.amberBg, 180);
+  text(600, 560, 'ゴール・資料・辞書もここに持つ', { size: 22, fill: C.gray, anchor: 'middle' });
+
+  // 会議の前（上）
+  card(360, 110, 480, 150, '① 会議の前', '辞書を AmiVoice に渡す\n台帳と資料を Claude に渡す', { fill: C.blueBg });
+  // 会議中（右下）
+  card(760, 660, 400, 190, '② 会議中', '発話を 4 つに整理する\n過去の決定との食い違いを\n知らせる', { fill: C.signBg, stroke: C.sign });
+  // 会議の後（左下）
+  card(40, 660, 400, 190, '③ 会議の後', '台帳への反映案を出す\n人が選んだものだけ\n反映する', { fill: C.greenBg, stroke: C.green });
+
+  arrow(600, 330, 600, 268);                                  // 台帳 → 前
+  curve([[845, 190], [1010, 260], [1040, 430], [990, 650]]);  // 前 → 中
+  arrow(750, 760, 452, 760);                                  // 中 → 後
+  curve([[210, 650], [170, 520], [230, 440], [368, 440]]);    // 後 → 台帳
+  text(1060, 400, '音声', { size: 24, fill: C.gray });
+  text(600, 742, 'ボードと議事録', { size: 24, fill: C.gray, anchor: 'middle' });
+  text(236, 505, '決定が\n台帳に入る', { size: 23, fill: C.gray });
+});
+
+// ---------------------------------------------------------------- 1b. プロジェクトアシスタントの中での位置
+fig('fig-agent', 1200, 810, () => {
+  text(600, 58, 'プロジェクトアシスタントのうち、作ったのは会議担当', { size: 36, bold: true, anchor: 'middle' });
+
+  // 全体（作っていない部分を含むので破線）
+  box(30, 95, 1140, 545, { stroke: C.gray, dash: [14, 10] });
+  text(60, 142, 'プロジェクトアシスタント（自律エージェント）', { size: 28, bold: true, fill: C.gray });
+
+  // 会議担当（作った部分）
+  box(60, 170, 410, 450, { fill: C.signBg, stroke: C.sign, strokeWidth: 3 });
+  text(265, 218, '会議担当  Shirube', { size: 32, bold: true, anchor: 'middle' });
+  card(80, 245, 370, 100, '会議を聞く', 'AmiVoice API で文字にする', { titleSize: 26, bodySize: 22, gap: 36 });
+  card(80, 365, 370, 100, '整理して知らせる', 'Claude が台帳と照らす', { titleSize: 26, bodySize: 22, gap: 36 });
+  card(80, 485, 370, 100, '台帳への反映案を出す', '人が選んだものだけ反映', { titleSize: 26, bodySize: 22, gap: 36 });
+
+  // 台帳（作った部分）
+  box(540, 290, 250, 200, { fill: C.paper, strokeWidth: 3 });
+  text(665, 360, 'プロジェクトの\n台帳', { size: 30, bold: true, anchor: 'middle' });
+  text(665, 462, '会議をまたぐ記憶', { size: 21, fill: C.gray, anchor: 'middle' });
+  arrow(536, 350, 476, 350);
+  text(506, 332, '読む', { size: 21, fill: C.gray, anchor: 'middle' });
+  arrow(476, 430, 536, 430);
+  text(506, 462, '反映', { size: 21, fill: C.gray, anchor: 'middle' });
+
+  // 会議の外の担当（作っていない部分）
+  text(1000, 218, '会議の外の担当', { size: 30, bold: true, fill: C.gray, anchor: 'middle' });
+  const rest = ['宿題の進み具合を追う', 'メールやチャットを読む', 'チケットを更新する'];
+  rest.forEach((label, i) => {
+    box(860, 250 + i * 110, 280, 84, { stroke: C.gray, dash: [12, 9] });
+    text(1000, 302 + i * 110, label, { size: 23, fill: C.gray, anchor: 'middle' });
+  });
+  line(794, 390, 856, 390, { stroke: C.gray, dash: [10, 8] });
+
+  // 人
+  box(150, 715, 230, 70, { fill: C.blueBg });
+  text(265, 761, '会議の参加者', { size: 26, bold: true, anchor: 'middle' });
+  arrow(215, 624, 215, 709);
+  text(200, 690, '知らせ・助言', { size: 21, fill: C.gray, anchor: 'end' });
+  arrow(315, 709, 315, 624);
+  text(332, 690, '反映するものを選ぶ', { size: 21, fill: C.gray });
+
+  // 凡例
+  box(640, 737, 44, 30, { fill: C.signBg, stroke: C.sign });
+  text(696, 761, 'この記事で作った部分', { size: 22 });
+  box(940, 737, 44, 30, { stroke: C.gray, dash: [8, 6] });
+  text(996, 761, 'ほかの担当（例）', { size: 22, fill: C.gray });
+});
+
+// ---------------------------------------------------------------- 2. 構成
+fig('fig-arch', 1200, 860, () => {
+  text(600, 58, '音声は手元のサーバを通って、文字と構造になる', { size: 36, bold: true, anchor: 'middle' });
+
+  // ブラウザ
+  box(40, 120, 330, 640, { fill: C.blueBg, strokeWidth: 3 });
+  text(205, 170, 'ブラウザ', { size: 32, bold: true, anchor: 'middle' });
+  tag(75, 205, 'マイク', C.ink, C.white, 260);
+  tag(75, 265, '画面共有の音声', C.ink, C.white, 260);
+  tag(75, 325, '音声ファイル', C.ink, C.white, 260);
+  text(205, 420, '16kHz に変換して\n100 ミリ秒ごとに送る', { size: 24, fill: C.gray, anchor: 'middle' });
+  box(75, 500, 260, 220, { fill: C.white });
+  text(205, 545, '会議の画面', { size: 26, bold: true, anchor: 'middle' });
+  text(205, 590, '文字起こし\nボード\n助言', { size: 24, fill: C.gray, anchor: 'middle' });
+
+  // サーバ
+  box(450, 120, 330, 640, { fill: C.paper, strokeWidth: 3 });
+  text(615, 170, 'Shirube サーバ', { size: 32, bold: true, anchor: 'middle' });
+  text(615, 205, '手元の PC（127.0.0.1）', { size: 22, fill: C.gray, anchor: 'middle' });
+  card(468, 240, 294, 100, 'API キーを持つ', null, { fill: C.white, titleSize: 25 });
+  text(490, 320, 'ブラウザには渡さない', { size: 22, fill: C.gray });
+  card(468, 365, 294, 130, 'Claude の出力を検証', null, { fill: C.white, titleSize: 25 });
+  text(490, 445, '実在しない発話や台帳を\n指す操作は捨てる', { size: 22, fill: C.gray });
+  oval(615, 630, 250, 150, { fill: C.white });
+  text(615, 620, 'SQLite', { size: 28, bold: true, anchor: 'middle' });
+  text(615, 655, '台帳・発話・ボード', { size: 22, fill: C.gray, anchor: 'middle' });
+
+  // AmiVoice
+  box(860, 120, 300, 260, { fill: C.greenBg, stroke: C.green, strokeWidth: 3 });
+  text(1010, 170, 'AmiVoice API', { size: 30, bold: true, anchor: 'middle', fill: C.green });
+  text(1010, 215, 'WebSocket', { size: 22, fill: C.gray, anchor: 'middle' });
+  text(1010, 262, '文字\n語ごとの信頼度\n話者のラベル', { size: 24, anchor: 'middle' });
+
+  // Claude
+  box(860, 460, 300, 300, { fill: C.signBg, stroke: C.sign, strokeWidth: 3 });
+  text(1010, 510, 'Claude', { size: 30, bold: true, anchor: 'middle', fill: C.amber });
+  text(1010, 560, '構造化\n（発話が途切れるたび）', { size: 23, anchor: 'middle' });
+  text(1010, 640, '助言\n（一定の間隔）', { size: 23, anchor: 'middle' });
+  text(1010, 720, '議事録（会議の後）', { size: 23, anchor: 'middle' });
+
+  arrow(372, 290, 446, 290);
+  text(409, 270, '音声', { size: 22, fill: C.gray, anchor: 'middle' });
+  arrow(446, 610, 340, 610);
+  text(395, 590, '結果', { size: 22, fill: C.gray, anchor: 'middle' });
+  arrow(782, 220, 856, 220);
+  text(819, 200, '音声', { size: 22, fill: C.gray, anchor: 'middle' });
+  arrow(856, 310, 782, 310);
+  text(819, 345, '発話', { size: 22, fill: C.gray, anchor: 'middle' });
+  arrow(782, 560, 856, 560);
+  text(819, 540, '発話', { size: 22, fill: C.gray, anchor: 'middle' });
+  arrow(856, 660, 782, 660);
+  text(819, 695, '操作', { size: 22, fill: C.gray, anchor: 'middle' });
+  text(600, 820, '辞書は AmiVoice へ、台帳と資料は Claude へ、会議の開始時に渡す', { size: 24, fill: C.gray, anchor: 'middle' });
+});
+
+// ---------------------------------------------------------------- 2b. 入力の経路と話者
+fig('fig-inputs', 1200, 630, () => {
+  text(600, 58, '対面は接続 1 本、オンラインは接続 2 本で認識する', { size: 34, bold: true, anchor: 'middle' });
+  const speaker = (x, y, label, w = 110) => tag(x, y, label, C.ink, C.white, w);
+
+  // 対面
+  box(40, 95, 520, 420, { fill: C.paper, strokeWidth: 3 });
+  text(300, 143, '対面の会議', { size: 30, bold: true, anchor: 'middle' });
+  card(180, 165, 240, 88, 'マイク 1 本', '全員の声を拾う', { titleSize: 26, bodySize: 20, gap: 32 });
+  arrow(300, 258, 300, 298);
+  card(150, 303, 300, 92, 'AmiVoice への接続', '声の違いで話者を分ける', { fill: C.greenBg, stroke: C.green, titleSize: 25, bodySize: 20, gap: 34 });
+  arrow(300, 400, 300, 438);
+  ['話者1', '話者2', '話者3', '話者4'].forEach((l, i) => speaker(62 + i * 122, 443, l));
+
+  // オンライン
+  box(640, 95, 520, 420, { fill: C.paper, strokeWidth: 3 });
+  text(900, 143, 'オンライン会議', { size: 30, bold: true, anchor: 'middle' });
+  card(655, 175, 240, 70, '自分のマイク', null, { titleSize: 26 });
+  card(905, 175, 240, 70, '相手の音声', null, { titleSize: 26 });
+  arrow(775, 250, 775, 298);
+  arrow(1025, 250, 1025, 298);
+  card(655, 303, 240, 92, '接続 1', '話者は自分に固定', { fill: C.greenBg, stroke: C.green, titleSize: 25, bodySize: 20, gap: 34 });
+  card(905, 303, 240, 92, '接続 2', '声の違いで話者を分ける', { fill: C.greenBg, stroke: C.green, titleSize: 25, bodySize: 19, gap: 34 });
+  arrow(775, 400, 775, 438);
+  arrow(1025, 400, 1025, 438);
+  tag(720, 443, '自分', C.ink, C.blueBg, 110);
+  speaker(913, 443, '話者1', 108);
+  speaker(1029, 443, '話者2', 108);
+
+  text(600, 580, 'オンラインの 2 本は、同時に認識する', { size: 24, fill: C.gray, anchor: 'middle' });
+});
+
+// ---------------------------------------------------------------- 3. 2 回目の会議の時間の流れ
+fig('fig-timeline', 1200, 670, () => {
+  text(600, 58, '2 回目の会議で、食い違いを知らせるまで', { size: 36, bold: true, anchor: 'middle' });
+  const x0 = 90, x1 = 1130, y = 380, sec = (s) => x0 + ((x1 - x0) * s) / 70;
+  arrow(x0, y, x1 + 30, y, { strokeWidth: 3 });
+  for (const s of [0, 10, 20, 30, 40, 50, 60, 70]) {
+    line(sec(s), y - 10, sec(s), y + 10);
+    text(sec(s), y + 44, `${s}秒`, { size: 22, fill: C.gray, anchor: 'middle' });
+  }
+  // 発話（上）
+  card(60, 110, 420, 150, '話者2  0:09〜0:18', '「帳票を Excel でも出したい」\n「初期リリースに入れられませんか？」', { fill: C.blueBg, titleSize: 24, bodySize: 22, bodyFill: C.ink, gap: 38 });
+  line(sec(16), 262, sec(16), y - 14, { dash: [8, 8] });
+  card(560, 110, 480, 150, '話者1  0:37〜0:43', '「研修ですが、会場の都合がつかないので、\n  2 月の第 1 週にずらします」', { fill: C.blueBg, titleSize: 24, bodySize: 22, bodyFill: C.ink, gap: 38 });
+  line(sec(37.3), 262, sec(37.3), y - 14, { dash: [8, 8] });
+  // 知らせ（下）
+  card(220, 480, 400, 150, '0:20  食い違いの知らせ', '台帳 L2「Excel 出力は\n初期リリースに含めない」', { fill: C.signBg, stroke: C.sign, bar: C.sign, titleSize: 24, bodySize: 22, bodyFill: C.ink, gap: 38 });
+  arrow(sec(20.9), y + 60, sec(20.9), 474, { stroke: C.sign });
+  card(700, 480, 440, 150, '0:52  食い違いの知らせ', '台帳 L8「研修は 1 月第 2 週に実施」\n（1 回目の会議で決めたこと）', { fill: C.signBg, stroke: C.sign, bar: C.sign, titleSize: 24, bodySize: 22, bodyFill: C.ink, gap: 38 });
+  arrow(sec(52.6), y + 60, sec(52.6), 474, { stroke: C.sign });
+});
+
+// ---------------------------------------------------------------- 4. 文脈あり・なし
+fig('fig-context', 1200, 830, () => {
+  text(600, 58, '同じ発話でも、プロジェクトの文脈を渡すかどうかで変わる', { size: 34, bold: true, anchor: 'middle' });
+  box(180, 95, 840, 100, { fill: C.blueBg });
+  text(600, 135, '「研修ですが、会場の都合がつかないので、', { size: 25, anchor: 'middle' });
+  text(600, 172, '2 月の第 1 週にずらします」', { size: 25, anchor: 'middle' });
+  arrow(430, 198, 320, 262);
+  arrow(770, 198, 880, 262);
+
+  // 文脈あり
+  text(310, 300, '文脈を渡す', { size: 30, bold: true, anchor: 'middle' });
+  card(60, 325, 500, 130, '未決事項', '研修を 2 月第 1 週にずらすか', { fill: C.violetBg, stroke: C.violet, bar: C.violet, titleFill: C.violet, titleSize: 24, bodySize: 25, bodyFill: C.ink, gap: 44 });
+  card(60, 480, 500, 150, '食い違いの知らせ  1 件', '台帳 L8 では 1 月第 2 週に\n実施すると決めている', { fill: C.signBg, stroke: C.sign, bar: C.sign, titleSize: 24, bodySize: 24, bodyFill: C.ink, gap: 42 });
+  card(60, 655, 500, 100, '台帳への反映案', '最初は選ばれていない', { fill: C.white, titleSize: 24, bodySize: 24, bodyFill: C.ink, gap: 40 });
+
+  // 文脈なし
+  text(890, 300, '文脈を渡さない', { size: 30, bold: true, anchor: 'middle' });
+  card(640, 325, 500, 130, '決定事項', '研修は 2 月の第 1 週にずらす', { fill: C.greenBg, stroke: C.green, bar: C.green, titleFill: C.green, titleSize: 24, bodySize: 25, bodyFill: C.ink, gap: 44 });
+  card(640, 480, 500, 150, '食い違いの知らせ  0 件', '前回の決定を知らないので\n気づけない', { fill: C.white, titleSize: 24, bodySize: 24, bodyFill: C.gray, gap: 42 });
+  card(640, 655, 500, 100, '台帳への反映案', '最初から選ばれている', { fill: C.white, titleSize: 24, bodySize: 24, bodyFill: C.ink, gap: 40 });
+  line(600, 290, 600, 760, { dash: [10, 10], stroke: C.gray });
+  text(600, 805, '文脈 = プロジェクトのゴール、台帳、資料', { size: 22, fill: C.gray, anchor: 'middle' });
+});
+
+// ---------------------------------------------------------------- 5. E2E の代替表記
+fig('fig-e2e', 1200, 760, () => {
+  text(600, 58, 'End to End エンジンの単語強調が効くとき、効かないとき', { size: 33, bold: true, anchor: 'middle' });
+  const row = (y, dict, match, out, okFlag) => {
+    oval(120, y + 70, 204, 112, { fill: C.blueBg });
+    text(120, y + 62, '音声', { size: 24, bold: true, anchor: 'middle' });
+    text(120, y + 94, 'ちょうひょうきっと', { size: 17, anchor: 'middle', fill: C.gray });
+    arrow(226, y + 70, 270, y + 70);
+    card(275, y + 10, 230, 120, 'エンジンの候補', '帳票キット', { fill: C.white, titleSize: 22, bodySize: 28, bodyFill: C.ink, gap: 46 });
+    arrow(510, y + 70, 560, y + 70);
+    card(565, y + 10, 330, 120, '辞書の代替表記', dict, { fill: C.paper, titleSize: 22, bodySize: 26, bodyFill: C.ink, gap: 46 });
+    arrow(900, y + 70, 950, y + 70, { stroke: okFlag ? C.green : C.red });
+    card(955, y + 10, 215, 120, '認識結果', out, { fill: okFlag ? C.greenBg : C.redBg, stroke: okFlag ? C.green : C.red, titleSize: 22, bodySize: 27, bodyFill: C.ink, gap: 46 });
+    text(730, y + 170, match, { size: 24, fill: okFlag ? C.green : C.red, anchor: 'middle', bold: true });
+  };
+  text(60, 130, '読みのカタカナだけを渡した場合', { size: 28, bold: true });
+  row(150, 'チョウヒョウキット', '候補と一致しないので、何も起きない', '帳票キット', false);
+  text(60, 460, '辞書なしで出てくる書き方も渡した場合', { size: 28, bold: true });
+  row(480, '帳票キット', '候補と一致するので、表記に置き換わる', 'Chohyo Kit', true);
+  text(600, 730, '辞書の表記はどちらも「Chohyo Kit」。違うのは代替表記だけ', { size: 23, fill: C.gray, anchor: 'middle' });
+});
+
+// ---------------------------------------------------------------- 6. 要確認の判定
+fig('fig-confirm', 1200, 640, () => {
+  text(600, 58, '「要確認」を付ける条件', { size: 36, bold: true, anchor: 'middle' });
+  card(40, 270, 230, 120, 'ボードの項目', 'Claude が作る', { fill: C.blueBg, titleSize: 26, bodySize: 22, gap: 40 });
+  arrow(274, 320, 330, 215);
+  arrow(274, 340, 330, 455);
+
+  card(335, 120, 500, 160, '担当が仮の話者名のまま？', '「話者3」のように、声で分けた\nだけで誰か分からない', { fill: C.paper, titleSize: 26, bodySize: 23, gap: 44 });
+  card(335, 360, 500, 200, '聞き取りが不確か？', 'Claude が要確認と申告し、かつ\n根拠の発話に、信頼度の低い語か\n聞き違いの候補がある', { fill: C.paper, titleSize: 26, bodySize: 23, gap: 44 });
+
+  arrow(840, 200, 930, 265, { stroke: C.sign });
+  text(880, 205, 'はい', { size: 24, fill: C.amber, bold: true });
+  arrow(840, 420, 930, 345, { stroke: C.sign });
+  text(850, 360, 'はい', { size: 24, fill: C.amber, bold: true });
+  card(935, 230, 230, 150, '要確認', '反映案では\n選ばれていない', { fill: C.signBg, stroke: C.sign, bar: C.sign, titleSize: 30, bodySize: 22, bodyFill: C.ink, gap: 42 });
+  arrow(840, 520, 930, 520, { stroke: C.gray });
+  text(848, 505, 'いいえ', { size: 22, fill: C.gray });
+  card(935, 460, 230, 110, '付けない', '申告だけでは不可', { fill: C.white, titleSize: 26, bodySize: 21, gap: 38 });
+  text(600, 615, '信頼度は AmiVoice が語ごとに返す値。0.5 未満を低いとみなしている（設定で変えられる）', { size: 21, fill: C.gray, anchor: 'middle' });
+});
+
+// ---------------------------------------------------------------- 7. 応答時間
+fig('fig-latency', 1200, 590, () => {
+  text(600, 58, 'Claude が応答するまでの時間（会議 2 回分）', { size: 34, bold: true, anchor: 'middle' });
+  const x0 = 330, x1 = 1130, sec = (s) => x0 + ((x1 - x0) * s) / 20;
+  line(x0, 470, x1, 470, { strokeWidth: 2.6 });
+  for (const s of [0, 5, 10, 15, 20]) {
+    line(sec(s), 462, sec(s), 478);
+    text(sec(s), 512, `${s}秒`, { size: 22, fill: C.gray, anchor: 'middle' });
+    if (s) line(sec(s), 110, sec(s), 460, { dash: [4, 10], stroke: '#c5ccd6', strokeWidth: 1.5 });
+  }
+  const bar = (y, label, sub, min, max, meds, color, bg, note) => {
+    text(40, y + 30, label, { size: 28, bold: true });
+    text(40, y + 62, sub, { size: 21, fill: C.gray });
+    box(sec(min), y, Math.max(14, sec(max) - sec(min)), 56, { fill: bg, stroke: color });
+    for (const m of meds) line(sec(m), y - 8, sec(m), y + 64, { stroke: color, strokeWidth: 4 });
+    text(sec(max) + 18, y + 38, note, { size: 23 });
+  };
+  bar(120, '構造化', '27 回（発話のたび）', 0.9, 6.2, [3.0, 3.1], C.green, C.greenBg, '中央値 3.0〜3.1 秒');
+  bar(235, '助言', '5 回', 2.6, 13.1, [9.5, 10.7], C.violet, C.violetBg, '中央値 9.5〜10.7 秒');
+  bar(350, '議事録', '2 回（会議の後）', 17.4, 17.7, [], C.amber, C.amberBg, '');
+  text(sec(17.4) - 16, 388, '17.4 秒と 17.7 秒', { size: 23, anchor: 'end' });
+  text(600, 562, '帯は最小から最大、縦線は会議ごとの中央値。文字起こしは、これを待たずに表示する', { size: 21, fill: C.gray, anchor: 'middle' });
+});
+</script>
+</body>
+</html>
