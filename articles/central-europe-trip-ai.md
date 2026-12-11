@@ -3,7 +3,7 @@ title: "中欧旅行をAIで計画して、旅先からもスマホでしおり�
 emoji: "🏰"
 type: "tech"
 topics: ["githubcopilot", "claudecode", "azure", "ai", "travel"]
-published: false
+published: true
 ---
 
 ![](/images/central-europe-trip-ai/thumbnail.png)
