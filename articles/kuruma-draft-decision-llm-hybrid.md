@@ -12,7 +12,6 @@ published: true
 
 Microsoft-Decision-1.1とLLMを組み合わせて、合うクルマと買い方を提案するお遊びツール「クルマドラフト会議」を作って遊んでました（笑）
 40台のクルマがあなたの話を聞いて、指名してきます！
-ふつうは人がクルマを選ぶものですが、このツールではクルマがあなたを選びますw
 
 https://kuruma-draft.nomhiro1204.workers.dev
 
