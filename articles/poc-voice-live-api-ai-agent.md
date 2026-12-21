@@ -540,8 +540,8 @@ https://openai.com/ja-JP/index/introducing-gpt-realtime/
 
 # 参考リンク
 
-- https://learn.microsoft.com/ja-jp/azure/ai-foundry/openai/realtime-audio-quickstart?tabs=api-key%2Cwindows&pivots=programming-language-typescript
-- https://learn.microsoft.com/ja-jp/azure/ai-foundry/openai/how-to/realtime-audio-webrtc
+- https://learn.microsoft.com/ja-jp/azure/ai-foundry/openai/realtime-audio-quickstart?tabs=api-key%2Cwindows&pivots=programming-language-typescript&wt.mc_id=MVP_507439
+- https://learn.microsoft.com/ja-jp/azure/ai-foundry/openai/how-to/realtime-audio-webrtc?wt.mc_id=MVP_507439
 - https://openai.com/ja-JP/index/introducing-gpt-realtime/
 - https://platform.openai.com/docs/guides/realtime-conversations#function-calling
 - https://zenn.dev/dxclab/articles/e78dac9d46e17f

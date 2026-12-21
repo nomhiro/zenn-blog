@@ -29,7 +29,7 @@ https://zenn.dev/nomhiro/articles/deploy-streamlit-to-appservice
 
 # 証明書を用意
 ApplicationGatewayでHTTPSを使う場合、証明書が必要です。
-https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-create-self-signed-certificate#optional-export-your-public-certificate-with-its-private-key
+https://learn.microsoft.com/ja-jp/entra/identity-platform/howto-create-self-signed-certificate?wt.mc_id=MVP_507439#optional-export-your-public-certificate-with-its-private-key
 
 certnameは必要に応じて変えてください。
 ```bash
@@ -67,14 +67,14 @@ AppServiceの「構成」-「全般設定」-「スタートアップコマン�
 # ApplicationGatewayの作成
 
 ApplicationGatewayには、ApplicationGateway専用の仮想ネットワークサブネットが必要です。
-https://learn.microsoft.com/ja-jp/azure/application-gateway/configuration-infrastructure
+https://learn.microsoft.com/ja-jp/azure/application-gateway/configuration-infrastructure?wt.mc_id=MVP_507439
 なので、まずはサブネットを作成します。
 ![ApplicationGateway作成](/images/streamlitapp-via-applicationgateway/2024-02-17-09-22-37.png)
 
 ApplicationGatewayを作成します。
 ※ここでは検証目的のため、インスタンス数MAX2、可用性ゾーンはなしにしています。要件に応じて変更してください。
 公式ページはこちらです。
-https://learn.microsoft.com/ja-jp/azure/application-gateway/application-gateway-autoscaling-zone-redundant
+https://learn.microsoft.com/ja-jp/azure/application-gateway/application-gateway-autoscaling-zone-redundant?wt.mc_id=MVP_507439
 
 ![ApplicationGateway基本](/images/streamlitapp-via-applicationgateway/(/images/streamlitapp-via-applicationgateway/2024-02-17-09-53-26.png).png)
 

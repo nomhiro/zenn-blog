@@ -10,7 +10,7 @@ published: true
 LLMは、トレーニングしたデータを使い推論するため、学習した時点の情報でしか推論できません。これを補うのがRAG（検索拡張生成 Retrieval-Augmented Generation）手法です。LLMへのプロンプトに、検索して取得した情報を追加することで、最新かつユーザが欲しい情報をもとに推論されます。
 システム構成は、AzureでRAGを構築する際によくあるこのようなパターンです。
 ![](/images/llama-index-abstract/2024-02-26-23-25-21.png)
-https://learn.microsoft.com/ja-jp/azure/search/retrieval-augmented-generation-overview
+https://learn.microsoft.com/ja-jp/azure/search/retrieval-augmented-generation-overview?wt.mc_id=MVP_507439
 
 私が今まで構築してきたRAGシステムも、ドキュメントとユーザクエリのベクトル類似度が高いものを検索し、LLMで推論する方法です。この方法で、多量のドキュメントの中から類似度の高い情報から推論することができます。
 :::message
@@ -24,7 +24,7 @@ GraphDBを使ったRAGは以下ののようなイメージです。
 3. 取得できた関連ドキュメントも一緒に、LLMで推論します。
 
 このようなことを考えて調べていたら、こちらのMicorosftResearchブログを見つけました。
-https://www.microsoft.com/en-us/research/blog/graphrag-unlocking-llm-discovery-on-narrative-private-data/
+https://www.microsoft.com/en-us/research/blog/graphrag-unlocking-llm-discovery-on-narrative-private-data/?wt.mc_id=MVP_507439
 
 この記事では、上記ブログで紹介されているLlamaIndexの概要を整理してみます。
 

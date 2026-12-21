@@ -36,7 +36,7 @@ https://zenn.dev/chips0711/articles/47ae142e51511b
 
 ここで、ワークフローを事前に定義する仕組みとして利用できるのが、Azure Durable Functionsです。
 Durable Functionsは、**複数のタスクを組み合わせたワークフローを実装**できます。また、**タスクエラー時の再実行性**もDurable Functions自体に組み込まれています。
-https://learn.microsoft.com/ja-jp/azure/azure-functions/durable/durable-functions-overview?tabs=in-process%2Cnodejs-v3%2Cv1-model&pivots=csharp#application-patterns
+https://learn.microsoft.com/ja-jp/azure/azure-functions/durable/durable-functions-overview?tabs=in-process%2Cnodejs-v3%2Cv1-model&pivots=csharp&wt.mc_id=MVP_507439#application-patterns
 
 ZenArchitectsブログや、DurableFunctionsを作っているChris-sanのブログが参考になります。
 https://zenarchitects.co.jp/posts/aic3-architecture
@@ -59,7 +59,7 @@ Durable Functionsだけを推しているように見えますが、Durable Func
 Microsoft Ignite 2024にて、トヨタ自動車がマルチエージェントシステムの**O-Beya**を発表しており、**Durable Functions**がワークフロー定義（オーケストレーション層）として使われています。
 https://www.bing.com/search?pglt=299&q=Toyota+O-Beya+Microsoft&cvid=1274a4f596244ac3816c6e5afde3fa79&gs_lcrp=EgRlZGdlKgYIABBFGDkyBggAEEUYOdIBCDQ3NTBqMGoxqAIIsAIB&FORM=ANNTA1&PC=U531
 
-https://devblogs.microsoft.com/cosmosdb/toyota-motor-corporation-innovates-design-development-with-multi-agent-ai-system-and-cosmos-db/
+https://devblogs.microsoft.com/cosmosdb/toyota-motor-corporation-innovates-design-development-with-multi-agent-ai-system-and-cosmos-db/?wt.mc_id=MVP_507439
 
 # どういう組織体制で開発する？
 規模の大きい組織が各エージェントの開発を行い、エージェントを組み合わせたマルチエージェントシステムを構築する場合、どうしたらよいでしょう？
@@ -93,7 +93,7 @@ https://devblogs.microsoft.com/cosmosdb/toyota-motor-corporation-innovates-desig
 # Azure API Managementを使った専門家AgentのAPI管理
 AzureのAPI Managementは、APIの公開、APIの管理、APIのモニタリング、APIのセキュリティ、APIの分析などを行うためのサービスです。API Managementを使うことで、APIの共通化や管理を行うことができます。
 また、headerやBodyなどの変換ルールも記述できるため、専門家AgentのAPIの共通化を行うことができます。
-https://learn.microsoft.com/ja-jp/azure/api-management/api-management-key-concepts
+https://learn.microsoft.com/ja-jp/azure/api-management/api-management-key-concepts?wt.mc_id=MVP_507439
 
 以下がAPI Managementを組み入れたアーキテクチャ図です。
 ![](/images/agentic-world-api-management/2025-01-09-23-11-03.png)
@@ -621,8 +621,8 @@ def download_task(req: func.HttpRequest) -> func.HttpResponse:
 
 まずリソース名や価格レベルを指定します。
 検証用途なので、価格レベルは「Developer」を指定します。**API Managementは全体的に高めですので、用途に応じて適切に使い分けましょう**。専門家Agentの量や費用対効果によって導入有無が変わるかもしれません。
-https://azure.microsoft.com/ja-jp/pricing/details/api-management/?msockid=2ded0802190e6e23183c1d4318536fb4
-https://learn.microsoft.com/ja-jp/azure/api-management/api-management-features
+https://azure.microsoft.com/ja-jp/pricing/details/api-management/?msockid=2ded0802190e6e23183c1d4318536fb4&wt.mc_id=MVP_507439
+https://learn.microsoft.com/ja-jp/azure/api-management/api-management-features?wt.mc_id=MVP_507439
 ![](/images/agentic-world-api-management/2025-01-10-19-34-05.png)
 
 ログの設定をしておきます。
@@ -776,7 +776,7 @@ Inbound processingのポリシーを設定します。
 ![](/images/agentic-world-api-management/2025-01-12-00-40-29.png)
 
 Durable Functionsにはいくつかのアプリケーションパターンがあります。今回はFan out/Fan inパターンで実装します。
-https://learn.microsoft.com/ja-jp/azure/azure-functions/durable/durable-functions-overview?tabs=in-process%2Cnodejs-v3%2Cv1-model&pivots=csharp#fan-in-out
+https://learn.microsoft.com/ja-jp/azure/azure-functions/durable/durable-functions-overview?tabs=in-process%2Cnodejs-v3%2Cv1-model&pivots=csharp&wt.mc_id=MVP_507439#fan-in-out
 
 必要な関数はこれらです。
 - アクティビティ関数

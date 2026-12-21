@@ -11,7 +11,7 @@ published: false
 Microsoft 365 Agents Toolkit は、Microsoft 365 CopilotやTeams、Officeなどで動作する**エージェントとアプリを開発するためのツールキット**です。前身はTeams Toolkitです。
 作成したエージェントやアプリをパッケージ化、配布、管理される Office アドイン全体で実行される統合アプリを構築できるようになります。Microsoft 365 Agents SDKが含まれているので、**M365 CopilotやTeams、OfficeなどのMicrosoft 365製品と連携したアプリケーションを公開**できます。
 
-https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/tool-sdk-overview
+https://learn.microsoft.com/en-us/microsoftteams/platform/concepts/build-and-test/tool-sdk-overview?wt.mc_id=MVP_507439
 
 本記事では、Microsoft 365 Agents Toolkit の概要を把握しながら、Actionを持たないシンプルな Agentを作成してみます。
 
@@ -62,7 +62,7 @@ VSCodeにMicrosoft 365 Agents Toolkit拡張機能をインストールします�
 - VSCode の拡張機能「Azure Tools」
 - React JavaScript ライブラリ用のブラウザー DevTools 拡張機能
   - [Chrome用](https://chrome.google.com/webstore/detail/react-developer-tools/fmkadmapgofadopljbjfkapdkoienihi)
-  - [Edge用](https://microsoftedge.microsoft.com/addons/detail/react-developer-tools/gpphkfbcpidddadnkolkpfckpihlkkil)
+  - [Edge用](https://microsoftedge.microsoft.com/addons/detail/react-developer-tools/gpphkfbcpidddadnkolkpfckpihlkkil?wt.mc_id=MVP_507439)
 
 # 🚀シンプルなDeclarative Agentの作成
 
@@ -161,7 +161,7 @@ Agents Toolkitのメニューから「Create a New Agent/App」をクリック�
 ```
 
 そのほかの定義についてはこちらに記述されています。
-https://learn.microsoft.com/ja-jp/microsoft-365-copilot/extensibility/declarative-agent-manifest-1.5?tabs=json#declarative-agent-manifest-object
+https://learn.microsoft.com/ja-jp/microsoft-365-copilot/extensibility/declarative-agent-manifest-1.5?tabs=json&wt.mc_id=MVP_507439#declarative-agent-manifest-object
 
 ### エージェントのプロビジョニング
 
@@ -195,10 +195,10 @@ https://m365.cloud.microsoft/chat の Copilot アプリケーションに移動�
 
 # 参考
 
-https://learn.microsoft.com/en-us/microsoft-365/developer/overview-m365-agents-toolkit
+https://learn.microsoft.com/en-us/microsoft-365/developer/overview-m365-agents-toolkit?wt.mc_id=MVP_507439
 
-https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/agents-toolkit-fundamentals
+https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/agents-toolkit-fundamentals?wt.mc_id=MVP_507439
 
-https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/build-environments
+https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/build-environments?wt.mc_id=MVP_507439
 
-https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/tools-prerequisites
+https://learn.microsoft.com/en-us/microsoftteams/platform/toolkit/tools-prerequisites?wt.mc_id=MVP_507439

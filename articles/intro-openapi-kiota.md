@@ -36,7 +36,7 @@ Kiotaのコード生成プロセスの概念はこちらです。
 
 ### 依存関係
 - クライアントを生成または更新した後は、Kiotaの依存関係が info コマンドで推奨されるバージョンと一致していることを確認するべきだそうです
-  - infoコマンド：https://learn.microsoft.com/ja-jp/openapi/kiota/using#language-information
+  - infoコマンド：https://learn.microsoft.com/ja-jp/openapi/kiota/using?wt.mc_id=MVP_507439#language-information
 
 
 # Pythonで使ってみる
@@ -310,6 +310,6 @@ OpenAPIを使うことで、ymlファイルにAPI定義を記述するだけで�
 APIを開発するチームがOpenAPIの定義も一緒に公開することで、APIを利用するチームが簡単にクライアントコードを生成できるようになりそうです。
 
 また、生成AIを活用した場合、SemanticKernelというAIオーケストレーション層のフレームワークでは、OpenAPIの定義を元に、APIのクライアントコードを生成するプラグインを提供しています。
-https://learn.microsoft.com/ja-jp/semantic-kernel/concepts/plugins/adding-openapi-plugins?pivots=programming-language-csharp
+https://learn.microsoft.com/ja-jp/semantic-kernel/concepts/plugins/adding-openapi-plugins?pivots=programming-language-csharp&wt.mc_id=MVP_507439
 
 今後どう活用されていくか、注視しておこうと思います。

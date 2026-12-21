@@ -184,6 +184,13 @@ graph TB
 - リンクテキストはタイトルそのまま（英語のままでOK）
 - 本文中の出典は、解説した箇所の直後にURLを単独行で列挙する。「📖」などの目印やタイトルは付けない（ZennがURL単独行をリンクカードにする）。同一ブロック内の重複URLは1本にまとめる
 - 引用ブロックの出典も、引用の後に空行を挟んでURL単独行にする
+- **Microsoft 系リンクには MVP 計測 ID を必ず付ける**: `learn.microsoft.com`、`techcommunity.microsoft.com`、`azure.microsoft.com`、`devblogs.microsoft.com`、`support.microsoft.com`、`www.microsoft.com` など microsoft.com 配下のドキュメント・ブログへのリンクは、末尾に `wt.mc_id=MVP_507439` を付ける
+  - `?` が無い: `https://learn.microsoft.com/ja-jp/azure/foundry/?wt.mc_id=MVP_507439`
+  - `?` がある: `...?tabs=python&wt.mc_id=MVP_507439`
+  - `#` アンカーがある: `...?wt.mc_id=MVP_507439#section`（`#` の前に付ける）
+  - リンクカード用のURL単独行、`[テキスト](URL)`、参考リンク一覧すべてが対象。既に `wt.mc_id=` があれば重複させない
+  - コードブロック内のURL、`portal.azure.com` などのポータル、APIエンドポイント、GitHub には付けない
+  - MVPレガシID（6522587）は使わない。詳細はリポジトリ直下の `AGENTS.md`
 
 ---
 

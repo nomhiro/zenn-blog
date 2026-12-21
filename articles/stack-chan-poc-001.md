@@ -28,7 +28,7 @@ https://github.com/stack-chan/stack-chan
 私がM5Stack CoreS3にした理由は、カメラが付いているので将来的に画像認識もやってみたいなと思ったからです。
 
 今回チャレンジするのは、gpt-realtime-1.5を使ったｽﾀｯｸﾁｬﾝとの会話です！
-https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/new-azure-open-ai-models-bring-fast-expressive-and-real%E2%80%91time-ai-experiences-in-m/4496184
+https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/new-azure-open-ai-models-bring-fast-expressive-and-real%E2%80%91time-ai-experiences-in-m/4496184?wt.mc_id=MVP_507439
 ｽﾀｯｸﾁｬﾝに話しかけると、Azureにデプロイした gpt-realtime-1.5 がリアルタイムで音声を認識し、音声で返事をしてくれます。さらに、会話の感情に合わせてディスプレイ上の顔（アバター）の表情が変わります。
 
 ※まだｽﾀｯｸﾁｬﾝに足？などはつけていないので、動いたりはしません。
@@ -412,7 +412,7 @@ Azure Realtime APIはWebSocketで通信しますが、音声データはJSON形�
 
 ## VAD（Voice Activity Detection）
 
-AI側は「人がいつ話し終わったか」をどう判定するかというと、gpt-realtime-1.5モデルを利用する際の、[Realtime APIの公式な仕様](https://learn.microsoft.com/azure/foundry/openai/how-to/realtime-audio#voice-activity-detection-vad-and-the-audio-buffer)で、`session.update` イベントの `turn_detection` プロパティで設定します。Azureが音声ストリームを常に監視し、500ミリ秒の無音を検出すると「発話終了」と判定して応答生成を開始します。ユーザは何もボタンを押す必要がありません。
+AI側は「人がいつ話し終わったか」をどう判定するかというと、gpt-realtime-1.5モデルを利用する際の、[Realtime APIの公式な仕様](https://learn.microsoft.com/azure/foundry/openai/how-to/realtime-audio?wt.mc_id=MVP_507439#voice-activity-detection-vad-and-the-audio-buffer)で、`session.update` イベントの `turn_detection` プロパティで設定します。Azureが音声ストリームを常に監視し、500ミリ秒の無音を検出すると「発話終了」と判定して応答生成を開始します。ユーザは何もボタンを押す必要がありません。
 
 ```typescript
 // azureRealtimeClient.ts - セッション設定でVADを有効化
@@ -1086,7 +1086,7 @@ npm start
 
 - [M5Stack CoreS3 公式ドキュメント](https://docs.m5stack.com/en/core/CoreS3)
 - [M5Stack-Avatar ライブラリ](https://github.com/stack-chan/m5stack-avatar)
-- [Azure OpenAI Realtime API (WebSocket)](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/realtime-audio-websockets)
-- [Azure OpenAI Realtime クイックスタート](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/realtime-audio)
+- [Azure OpenAI Realtime API (WebSocket)](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/realtime-audio-websockets?wt.mc_id=MVP_507439)
+- [Azure OpenAI Realtime クイックスタート](https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/realtime-audio?wt.mc_id=MVP_507439)
 - [OpenAI Realtime API ガイド](https://developers.openai.com/api/docs/guides/realtime/)
 - [StackChan プロジェクト](https://docs.m5stack.com/en/StackChan)

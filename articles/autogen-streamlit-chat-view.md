@@ -24,7 +24,7 @@ https://github.com/nomhiro/synapse-map
 ::: message alert
 AutoGenは、Semantic Kernelに統合される予定があるようです。
 そのため、今後はSemantic Kernelを使うことが推奨されるかもしれません。
-https://devblogs.microsoft.com/semantic-kernel/semantic-kernel-and-autogen-part-2/
+https://devblogs.microsoft.com/semantic-kernel/semantic-kernel-and-autogen-part-2/?wt.mc_id=MVP_507439
 :::
 
 ::: message

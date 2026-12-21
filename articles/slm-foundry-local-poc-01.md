@@ -37,7 +37,7 @@ SLMは「Small Language Model」の名の通り、小規模な言語モデルで
 
 ## JALにおけるオフライン環境での業務支援
 日本航空（JAL）では、客室乗務員から空港地上スタッフへの引き継ぎレポート作成において、**オフライン環境で動作するタブレットアプリ**にMicrosoftのSLMである**Phi-4 mini**を活用しています。これにより、インターネット接続が不安定な空港の環境でも、迅速かつ正確なレポート作成を支援し、業務効率の向上とミスの削減に貢献しています。
-https://news.microsoft.com/source/asia/features/jal-japanese/?lang=ja&msockid=2e027880ff1e6d6c0b756d2afe336cc4
+https://news.microsoft.com/source/asia/features/jal-japanese/?lang=ja&msockid=2e027880ff1e6d6c0b756d2afe336cc4&wt.mc_id=MVP_507439
 
 ## LLMとSLMの最適な使い分け
 
@@ -60,7 +60,7 @@ LLMとSLMは、それぞれ異なる強みを持つため、タスクや要件�
 
 # Azure AI Foundry Localとは
 
-https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture
+https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/concepts/foundry-local-architecture?wt.mc_id=MVP_507439
 
 Azure AI Foundry Localは、デバイス（ローカル環境）上でAI推論を実行するツールです。Azureサブスクリプションを必要とせず、ローカルハードウェア上でAIモデルを直接実行できます。
 
@@ -151,7 +151,7 @@ Azure AI Foundry Localは、デバイス（ローカル環境）上でAI推論�
 
 ## 対応プラットフォームとシステム要件
 最新の情報はこちら
-https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/get-started#prerequisites
+https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-local/get-started?wt.mc_id=MVP_507439#prerequisites
 
 #### 対応OS
 - Windows 10 (x64)

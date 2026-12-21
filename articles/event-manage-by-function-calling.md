@@ -421,4 +421,4 @@ OpenAIのtools(function calling)を使って、チャットベースにGoogleイ
 
 
 OpenAIには、GPT-4o Realtime Audioなど新しい機能のモデルも出ていますので、今後さらに活用の幅が広がりそうです。
-https://learn.microsoft.com/ja-jp/azure/ai-services/openai/realtime-audio-quickstart
+https://learn.microsoft.com/ja-jp/azure/ai-services/openai/realtime-audio-quickstart?wt.mc_id=MVP_507439

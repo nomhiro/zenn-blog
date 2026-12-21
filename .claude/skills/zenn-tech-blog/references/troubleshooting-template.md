@@ -77,6 +77,7 @@ Error: something went wrong
   - 問題と解決策の簡潔な振り返り
 
 # 参考リンク
+  - ※ Microsoft 系リンクには末尾に `wt.mc_id=MVP_507439` を付ける（style-guide.md「参考リンク」参照）
   - 関連する Issue / Stack Overflow
   - 公式ドキュメントの該当箇所
 ```

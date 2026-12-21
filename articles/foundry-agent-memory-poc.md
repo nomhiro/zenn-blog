@@ -817,7 +817,7 @@ scope 上限が100なのは注意が必要です。scope をエンドユーザ�
 
 # 参考リンク
 
-- [Memory in Microsoft Foundry Agent Service (preview)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-memory)
-- [Create and use memory in Foundry Agent Service (preview)](https://learn.microsoft.com/azure/foundry/agents/how-to/memory-usage)
-- [Introducing Memory in Foundry Agent Service | Microsoft Foundry Blog](https://devblogs.microsoft.com/foundry/introducing-memory-in-foundry-agent-service/)
-- [Agents can learn with Memory in Microsoft Foundry Agent Service | Microsoft Community Hub](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/agents-can-learn-with-memory-in-microsoft-foundry-agent-service/4535431)
+- [Memory in Microsoft Foundry Agent Service (preview)](https://learn.microsoft.com/azure/foundry/agents/concepts/what-is-memory?wt.mc_id=MVP_507439)
+- [Create and use memory in Foundry Agent Service (preview)](https://learn.microsoft.com/azure/foundry/agents/how-to/memory-usage?wt.mc_id=MVP_507439)
+- [Introducing Memory in Foundry Agent Service | Microsoft Foundry Blog](https://devblogs.microsoft.com/foundry/introducing-memory-in-foundry-agent-service/?wt.mc_id=MVP_507439)
+- [Agents can learn with Memory in Microsoft Foundry Agent Service | Microsoft Community Hub](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/agents-can-learn-with-memory-in-microsoft-foundry-agent-service/4535431?wt.mc_id=MVP_507439)

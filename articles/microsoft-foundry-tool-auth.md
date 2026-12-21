@@ -30,12 +30,12 @@ Foundry のツール認証は、**開発中は Project 共有 ID、公開後は 
 
 ### 参考情報
 
-- [Agent identity concepts in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/concepts/agent-identity?view=foundry)
-- [Authentication and authorization in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/authentication-authorization-foundry?view=foundry)
-- [Connect agents to OpenAPI tools](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/how-to/tools/openapi?view=foundry)
-- [Agent2Agent (A2A) authentication](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/concepts/agent-to-agent-authentication?view=foundry)
-- [Publish and share agents in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/how-to/publish-agent?view=foundry)
-- [Governing Agent Identities (Preview) - Microsoft Entra](https://learn.microsoft.com/en-us/entra/id-governance/agent-id-governance-overview)
+- [Agent identity concepts in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/concepts/agent-identity?view=foundry&wt.mc_id=MVP_507439)
+- [Authentication and authorization in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/authentication-authorization-foundry?view=foundry&wt.mc_id=MVP_507439)
+- [Connect agents to OpenAPI tools](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/how-to/tools/openapi?view=foundry&wt.mc_id=MVP_507439)
+- [Agent2Agent (A2A) authentication](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/concepts/agent-to-agent-authentication?view=foundry&wt.mc_id=MVP_507439)
+- [Publish and share agents in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/how-to/publish-agent?view=foundry&wt.mc_id=MVP_507439)
+- [Governing Agent Identities (Preview) - Microsoft Entra](https://learn.microsoft.com/en-us/entra/id-governance/agent-id-governance-overview?wt.mc_id=MVP_507439)
 - [Microsoft Foundry のAIエージェント機能を触ってみた](https://zenn.dev/nomhiro/articles/microsoft-foundry-agent-poc-20260125)
 - [Microsoft Foundry の Hosted Agent を試す](https://zenn.dev/nomhiro/articles/microsoft-foundry-hosted-agent)
 
@@ -192,7 +192,7 @@ Azure Portal → Foundry Project → Overview → JSON View
 
 ツールの種類によって、利用可能な認証方式が異なります。
 ※最新情報は公式ページを確認ください。
-https://learn.microsoft.com/ja-jp/azure/ai-foundry/agents/how-to/tools/governance?view=foundry
+https://learn.microsoft.com/ja-jp/azure/ai-foundry/agents/how-to/tools/governance?view=foundry&wt.mc_id=MVP_507439
 
 | ツール種別 | Anonymous | API Key | Managed Identity | Agent Identity | OAuth Passthrough |
 |-----------|-----------|---------|------------------|----------------|-------------------|
@@ -486,7 +486,7 @@ graph LR
     style Agent fill:#4CAF50,color:#fff
 ```
 
-> **ポイント**: Foundry の OAuth Identity Passthrough は **Microsoft 以外の OAuth プロバイダー**（GitHub 等）もサポートしています。[公式ドキュメント](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/how-to/mcp-authentication)でも「GitHub からコミットやPRを取得するエージェント」がユースケースとして紹介されています。
+> **ポイント**: Foundry の OAuth Identity Passthrough は **Microsoft 以外の OAuth プロバイダー**（GitHub 等）もサポートしています。[公式ドキュメント](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/how-to/mcp-authentication?wt.mc_id=MVP_507439)でも「GitHub からコミットやPRを取得するエージェント」がユースケースとして紹介されています。
 
 **前提条件**:
 - GitHub アカウント（無料の個人アカウントで OK）
@@ -593,14 +593,14 @@ Microsoft Foundry のツール認証について、以下のポイントを押�
 
 # 参考リンク
 
-- [Agent identity concepts in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/concepts/agent-identity?view=foundry)
-- [Authentication and authorization in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/authentication-authorization-foundry?view=foundry)
-- [Set up MCP server authentication](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/how-to/mcp-authentication?view=foundry)
-- [Agent2Agent (A2A) authentication](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/concepts/agent-to-agent-authentication?view=foundry)
-- [Agent On-Behalf-Of OAuth flow](https://learn.microsoft.com/en-us/entra/agent-id/identity-platform/agent-on-behalf-of-oauth-flow)
-- [Agent 365 tooling servers overview](https://learn.microsoft.com/en-us/microsoft-agent-365/tooling-servers-overview)
-- [Foundry tool catalog (preview)](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/concepts/tool-catalog?view=foundry)
-- [Grounding with Bing Search tool](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/how-to/tools/bing-tools)
+- [Agent identity concepts in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/concepts/agent-identity?view=foundry&wt.mc_id=MVP_507439)
+- [Authentication and authorization in Microsoft Foundry](https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/authentication-authorization-foundry?view=foundry&wt.mc_id=MVP_507439)
+- [Set up MCP server authentication](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/how-to/mcp-authentication?view=foundry&wt.mc_id=MVP_507439)
+- [Agent2Agent (A2A) authentication](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/concepts/agent-to-agent-authentication?view=foundry&wt.mc_id=MVP_507439)
+- [Agent On-Behalf-Of OAuth flow](https://learn.microsoft.com/en-us/entra/agent-id/identity-platform/agent-on-behalf-of-oauth-flow?wt.mc_id=MVP_507439)
+- [Agent 365 tooling servers overview](https://learn.microsoft.com/en-us/microsoft-agent-365/tooling-servers-overview?wt.mc_id=MVP_507439)
+- [Foundry tool catalog (preview)](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/concepts/tool-catalog?view=foundry&wt.mc_id=MVP_507439)
+- [Grounding with Bing Search tool](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/how-to/tools/bing-tools?wt.mc_id=MVP_507439)
 - [GitHub MCP Server](https://github.com/github/github-mcp-server)
 - [Setting up the GitHub MCP Server](https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp/set-up-the-github-mcp-server)
 

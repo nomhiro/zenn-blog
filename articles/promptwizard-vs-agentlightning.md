@@ -345,8 +345,8 @@ flowchart TB
 
 - [PromptWizard GitHub](https://github.com/microsoft/PromptWizard)
 - [PromptWizard 論文 (arXiv)](https://arxiv.org/abs/2405.18369)
-- [PromptWizard Microsoft Research Blog](https://www.microsoft.com/en-us/research/blog/promptwizard-the-future-of-prompt-optimization-through-feedback-driven-self-evolving-prompts/)
+- [PromptWizard Microsoft Research Blog](https://www.microsoft.com/en-us/research/blog/promptwizard-the-future-of-prompt-optimization-through-feedback-driven-self-evolving-prompts/?wt.mc_id=MVP_507439)
 - [Agent Lightning GitHub](https://github.com/microsoft/agent-lightning)
 - [Agent Lightning 論文 (arXiv)](https://arxiv.org/abs/2508.03680)
-- [Agent Lightning Microsoft Research Blog](https://www.microsoft.com/en-us/research/blog/agent-lightning-adding-reinforcement-learning-to-ai-agents-without-code-rewrites/)
+- [Agent Lightning Microsoft Research Blog](https://www.microsoft.com/en-us/research/blog/agent-lightning-adding-reinforcement-learning-to-ai-agents-without-code-rewrites/?wt.mc_id=MVP_507439)
 - [Agent Lightning ドキュメント](https://microsoft.github.io/agent-lightning/latest/)

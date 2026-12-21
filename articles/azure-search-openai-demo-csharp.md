@@ -17,7 +17,7 @@ published: false
 
 ## 構成
 - Microsoftドキュメントはこちらです。
-[RAG を使用した .NET エンタープライズ チャット サンプルの概要](https://learn.microsoft.com/ja-jp/dotnet/azure/ai/get-started-app-chat-template?tabs=visual-studio-code)
+[RAG を使用した .NET エンタープライズ チャット サンプルの概要](https://learn.microsoft.com/ja-jp/dotnet/azure/ai/get-started-app-chat-template?tabs=visual-studio-code&wt.mc_id=MVP_507439)
 - アーキテクチャはこのようになっています。
     ![](/images/azure-search-openai-demo-csharp/2023-12-31-17-53-14.png)
     1. このチャットアプリで提供されるWebアプリ

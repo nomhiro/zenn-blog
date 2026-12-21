@@ -74,7 +74,7 @@ ${localEnv:HOME}がなかったようなので、以下のように修正しま�
 #### Azure OpenAI Serviceをデプロイ
 
 OpenAIリソース払い出し手順は割愛します。こちらを参考にしてください。
-https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/create-resource?pivots=web-portal
+https://learn.microsoft.com/en-us/azure/ai-services/openai/how-to/create-resource?pivots=web-portal&wt.mc_id=MVP_507439
 
 GPTモデルは、以下の2つをデプロイしておきます。※デプロイ名=モデル名にしておきましょう。
 - GPT-4o

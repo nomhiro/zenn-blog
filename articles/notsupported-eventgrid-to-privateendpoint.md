@@ -24,17 +24,17 @@ published: false
 - EventGridは、Azureのリソースのイベントを受け取って、サブスクリプションに登録されたエンドポイントに通知するサービスです。
 - **ただし、以下公式ドキュメントにあるように、EventGridから送信する通信はサービスタグのみ対応しており、仮想ネットワーク内のプライベートエンドポイントには通知できません。。。**
     サービスエンドポイントを使う方が多いとは思いますが、セキュリティ面を懸念するエンタープライズの皆様は、可能な限りプライベートエンドポイントを使いたいという要件が多いため、この仕様は残念です。。プライベートエンドポイントにイベントを送信する仕様が追加されることを期待します。
-　[Microsoft公式ドキュメント EventGridのネットワークセキュリティ](https://learn.microsoft.com/ja-jp/azure/event-grid/network-security#service-tags)
+　[Microsoft公式ドキュメント EventGridのネットワークセキュリティ](https://learn.microsoft.com/ja-jp/azure/event-grid/network-security?wt.mc_id=MVP_507439#service-tags)
 
     ![EventGridからVNet内のFunctionsに通知できない](/images/notsupported-eventgrid-to-privateendpoint/2024-01-13-12-10-17.png)
 
 # BlobTriggerを使ったFunctionへの通知
 
 - BlobTriggerはEventGridとは仕組みが異なり、Functionsから定期的にポーリングする仕組みです。定期的にBlobStorageのログとコンテナスキャンを行うことで機能する仕組みになっています。
-- 致命的なのは、公式ドキュメント[AzureBlobStorageトリガーのポーリングと待ち時間](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-bindings-storage-blob-trigger?tabs=python-v2%2Cisolated-process%2Cnodejs-v4&pivots=programming-language-python#polling-and-latency)に以下のように書かれている点です。
+- 致命的なのは、公式ドキュメント[AzureBlobStorageトリガーのポーリングと待ち時間](https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-bindings-storage-blob-trigger?tabs=python-v2%2Cisolated-process%2Cnodejs-v4&pivots=programming-language-python&wt.mc_id=MVP_507439#polling-and-latency)に以下のように書かれている点です。
     **つまり、ログの欠落が発生した場合は、BlobTriggerによる通知が行われない可能性があるということです。**
 :::message
-[ストレージ ログは "ベスト エフォート" ベースで作成](https://learn.microsoft.com/ja-jp/rest/api/storageservices/About-Storage-Analytics-Logging)されます。 すべてのイベントがキャプチャされる保証はありません。 ある条件下では、ログが欠落する可能性があります。
+[ストレージ ログは "ベスト エフォート" ベースで作成](https://learn.microsoft.com/ja-jp/rest/api/storageservices/About-Storage-Analytics-Logging?wt.mc_id=MVP_507439)されます。 すべてのイベントがキャプチャされる保証はありません。 ある条件下では、ログが欠落する可能性があります。
 :::
 - そのため、以下の回避策をとるように書かれています。
     ![回避策](/images/notsupported-eventgrid-to-privateendpoint/2024-01-13-12-30-30.png)
@@ -45,7 +45,7 @@ published: false
 - これを回避できるソリューションを二つ考えてみました。
 
 ## 1. Blobにドキュメントを登録する際に、Queueにメッセージを登録し、QueueトリガーでFunctionを動かす。
-- 以下のように[Microsoftドキュメント](https://learn.microsoft.com/ja-jp/rest/api/storageservices/About-Storage-Analytics-Logging)にも書かれている回避策です。![回避策 queue](/images/notsupported-eventgrid-to-privateendpoint/2024-01-13-12-35-09.png)
+- 以下のように[Microsoftドキュメント](https://learn.microsoft.com/ja-jp/rest/api/storageservices/About-Storage-Analytics-Logging?wt.mc_id=MVP_507439)にも書かれている回避策です。![回避策 queue](/images/notsupported-eventgrid-to-privateendpoint/2024-01-13-12-35-09.png)
     ![queue-to-functions](/images/notsupported-eventgrid-to-privateendpoint/2024-01-13-12-45-27.png)
 - BlobStorageにドキュメントを登録する仕組みがすでにある場合に向いています。その仕組みにQueue登録処理を追加することで実現できます。
 

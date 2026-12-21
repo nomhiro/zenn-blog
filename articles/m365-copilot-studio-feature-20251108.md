@@ -12,7 +12,7 @@ published: false
 みなさん、Microsoft 365 Copilotを使ってますか？
 この領域の技術進歩が非常に速く、使っていると知らない間に新たな機能、設定が追加変更されていきます。
 この記事では、2025年11月時点でのCopilot Studioの機能を整理し、利用シーンや実設定例を交えて解説します。
-https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/
+https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/?wt.mc_id=MVP_507439
 
 そもそもCopilot Studioとは、AIエージェントを作成するためのツールです。事前に用意されている、**Microsoft製品やサードパーティ製品とのプラグインなどと連携し、特定業務に特化したエージェントをノーコードで作成できる**ものです。
 
@@ -57,7 +57,7 @@ https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/
 
 # 🚀エージェントの作成
 それでは、作成していきましょう！
-https://copilotstudio.microsoft.com/ にアクセスし、メニューから「作成」→「新しいエージェント」をクリックします。
+https://copilotstudio.microsoft.com/?wt.mc_id=MVP_507439 にアクセスし、メニューから「作成」→「新しいエージェント」をクリックします。
 すると、この画面になります。左側がエージェントの設定画面、右側は作成中エージェントの振る舞い確認画面です。
 左側の設定画面には「説明」「構成」のタブがあります。
 - 説明タブでは、AIとの対話を行いながらエージェントの指示を設定できます。
@@ -119,7 +119,7 @@ CopilotStudioは、作成ボタンを押下してからのほうがより細か�
 Web検索のデータプライバシーについては以下に記述されています。
 - 検索クエリはBingのシステムに記録される
 - **検索クエリは、顧客のテナントIDと紐づかない**。つまり、組織や個人を特定できない形で保存される。
-https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/data-privacy-security-web-search
+https://learn.microsoft.com/ja-jp/microsoft-copilot-studio/data-privacy-security-web-search?wt.mc_id=MVP_507439
 :::
 
 ## ツール
@@ -298,7 +298,7 @@ MCPサーバを追加した場合の動作としては、まず最初にサー�
 
 Copilot Studioではカスタムプロンプトを「ツール」として登録し、タイミングでこのプロンプトを呼び出せます。エージェント全体で再利用したい汎用指示（要約・抽出・分類・整形など）はトピックノード内ではなくツール化しておくと保守性が高まります。
 ちなみに、この機能はAI Builderという機能です。
-https://learn.microsoft.com/ja-jp/ai-builder/byom-for-your-prompts
+https://learn.microsoft.com/ja-jp/ai-builder/byom-for-your-prompts?wt.mc_id=MVP_507439
 
 また、ここでは**AzureAIFoundryでデプロイしたモデルも利用可能です**。ですので、名前が混乱しますが、実質はプロンプトだけではなく、**カスタムモデル＋プロンプト**の形でツール化できます。
 また、作成したプロンプトは、CopilotStudioだけではなく、PowerAutomateなどからも呼び出せるようになり、Microsoft365製品全体で再利用できるようになります。

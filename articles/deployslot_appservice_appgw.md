@@ -11,7 +11,7 @@ AppService WebAppsでアプリをリリースする場合、従来であれば�
 
 # 前提
 - 実行している App Service プランのサービス レベルが Standard、Premium、または Isolated であること。
-https://learn.microsoft.com/ja-jp/azure/app-service/deploy-staging-slots?tabs=portal
+https://learn.microsoft.com/ja-jp/azure/app-service/deploy-staging-slots?tabs=portal&wt.mc_id=MVP_507439
 
 # 事前準備
 
@@ -169,5 +169,5 @@ AppService WebAppsのデプロイスロットを使うことで、**運用環境
 
 
 #### 参考にさせていただいたページ
-- https://learn.microsoft.com/ja-jp/azure/app-service/deploy-staging-slots?tabs=portal
-- https://learn.microsoft.com/ja-jp/training/modules/understand-app-service-deployment-slots/4-swap-deployment-slots
+- https://learn.microsoft.com/ja-jp/azure/app-service/deploy-staging-slots?tabs=portal&wt.mc_id=MVP_507439
+- https://learn.microsoft.com/ja-jp/training/modules/understand-app-service-deployment-slots/4-swap-deployment-slots?wt.mc_id=MVP_507439

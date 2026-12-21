@@ -9,7 +9,7 @@ published: false
 # はじめに
 
 Microsoft Build 2024 で、Azure CosmosDB for NoSQLにベクトル検索が追加されました。
-https://devblogs.microsoft.com/cosmosdb/build2024-cosmos-roundup/
+https://devblogs.microsoft.com/cosmosdb/build2024-cosmos-roundup/?wt.mc_id=MVP_507439
 それまではCosmosDBでは for MongoDBでしかベクトル検索ができませんでした。
 
 これにより、もともとCosmosDBに格納していたデータを活かせる幅が広がると思います。
@@ -46,7 +46,7 @@ RAGでチャットアプリを構築している場合は、チャットログ�
 ## 概要
 
 公式ドキュメントはこちらです。
-https://learn.microsoft.com/ja-jp/azure/cosmos-db/nosql/vector-search
+https://learn.microsoft.com/ja-jp/azure/cosmos-db/nosql/vector-search?wt.mc_id=MVP_507439
 
 ベクトルインデックスの種類が３つあります。
 1. **flat**
@@ -75,7 +75,7 @@ diskANNについては、プレビュー段階の機能なので導入には精�
 ## ベクトル検索のための設定
 
 公式ページに設定内容が記載されています。
-https://learn.microsoft.com/ja-jp/azure/cosmos-db/nosql/vector-search#vector-indexing-policies
+https://learn.microsoft.com/ja-jp/azure/cosmos-db/nosql/vector-search?wt.mc_id=MVP_507439#vector-indexing-policies
 
 必要な設定は、２つです。
 - ベクトルポリシー
@@ -341,5 +341,5 @@ RAGの仕組みを構築するにおいて、Azureではさまざまなサービ
 ## その他、今後に期待すること
 Microsoft Build 2024では、Azure OpenAI extension for Azure Functionsも発表されていました。
 こちらのextensionには、AISearchはありますが、CosmosDB for NoSQLのベクトル検索はまだ対応していないようです。
-https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai?tabs=isolated-process&pivots=programming-language-python
+https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai?tabs=isolated-process&pivots=programming-language-python&wt.mc_id=MVP_507439
 今後、CosmosDB for NoSQLのベクトル検索にも対応してくれることで、Azure FunctionsとCosmosDB for NoSQLを組み合わせたアプリ開発がさらに便利になると思っています。期待したい...！

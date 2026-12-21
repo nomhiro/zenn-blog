@@ -48,7 +48,7 @@ https://zenn.dev/nomhiro/articles/try-tinytroupe
 
 # Dream Team
 https://github.com/Azure-Samples/dream-team
-https://techcommunity.microsoft.com/blog/Azure-AI-Services-blog/build-your-dream-team-with-autogen/4157961
+https://techcommunity.microsoft.com/blog/Azure-AI-Services-blog/build-your-dream-team-with-autogen/4157961?wt.mc_id=MVP_507439
 さて、これらのようなマルチエージェントフレームワークがあるなかで、**Dream Team は、AutoGen及びMagenticOneをもとに開発された、マルチエージェントアプリケーション**です。マルチエージェントフレームワークのテストやデプロイも含まれています。
 
 **主な機能**:
@@ -64,7 +64,7 @@ https://techcommunity.microsoft.com/blog/Azure-AI-Services-blog/build-your-dream
 
 ## 前提条件
 - Azure Developer CLIをインストール。
-  - https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/install-azd?tabs=winget-windows%2Cbrew-mac%2Cscript-linux&pivots=os-windows
+  - https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/install-azd?tabs=winget-windows%2Cbrew-mac%2Cscript-linux&pivots=os-windows&wt.mc_id=MVP_507439
 - Azureサブスクリプションへのアクセスを確認。
 - Dockerをインストールし、ログイン状態にする（`docker login -u "username" -p "password"`）。
 - Pythonバージョン >= 3.10, < 3.13をインストール。

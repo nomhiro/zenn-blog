@@ -16,7 +16,7 @@ https://github.com/azure/azure-functions-skills
 
 もう一方が、Azure Functions の **Serverless Agent Runtime** です。`.agent.md` でエージェントを定義したら、あとは普通の Functions アプリとしてデプロイするだけ、という仕組みです（実行は Microsoft Agent Framework が担います）。
 
-https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-serverless-agents-runtime
+https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-serverless-agents-runtime?wt.mc_id=MVP_507439
 
 この記事では、この2つを使って AI エージェントを実際に作っていきます。ひとつのユースケースに絞って、Copilot CLI ＋ Skills の AI 駆動開発で、作って運用するところまで通しでやってみます。
 
@@ -97,7 +97,7 @@ Microsoft Build 2026 でいくつもエージェントに関連するアップ�
 
 今回は、一つ目のほうの「Serverless Agent Runtime」を使います。
 
-https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-serverless-agents-runtime
+https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-serverless-agents-runtime?wt.mc_id=MVP_507439
 
 Functions のエージェントは、`.agent.md` で定義されたエージェントを、Microsoft Agent Framework が Functions 上で動かす、という仕組みです。Functions Skills は、このエージェントの作成から運用までを支援するスキル群になっています。
 
@@ -511,10 +511,10 @@ Azure Functions Skills を使って、Azure 上で動く AI エージェント�
 ## 参考リンク
 
 - Azure Functions Skills（GitHub）: https://github.com/Azure/azure-functions-skills
-- Azure Functions Skills 公開アナウンス（Azure updates / Build 2026）: https://azure.microsoft.com/en-us/updates?id=562482
-- サーバーレスエージェントランタイム（概念）: https://learn.microsoft.com/azure/azure-functions/functions-serverless-agents-runtime
-- 同 quickstart（azd でデプロイ）: https://learn.microsoft.com/azure/azure-functions/scenario-serverless-agents-runtime
-- Foundry の Hosted Agents（別物・コンテナ型／ソース直デプロイ preview）: https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents
-- Azure MCP × GitHub Copilot CLI: https://learn.microsoft.com/azure/developer/azure-mcp-server/how-to/github-copilot-cli
+- Azure Functions Skills 公開アナウンス（Azure updates / Build 2026）: https://azure.microsoft.com/en-us/updates?id=562482&wt.mc_id=MVP_507439
+- サーバーレスエージェントランタイム（概念）: https://learn.microsoft.com/azure/azure-functions/functions-serverless-agents-runtime?wt.mc_id=MVP_507439
+- 同 quickstart（azd でデプロイ）: https://learn.microsoft.com/azure/azure-functions/scenario-serverless-agents-runtime?wt.mc_id=MVP_507439
+- Foundry の Hosted Agents（別物・コンテナ型／ソース直デプロイ preview）: https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents?wt.mc_id=MVP_507439
+- Azure MCP × GitHub Copilot CLI: https://learn.microsoft.com/azure/developer/azure-mcp-server/how-to/github-copilot-cli?wt.mc_id=MVP_507439
 - Azure Skills（委譲先）: https://github.com/microsoft/azure-skills
-- Microsoft Build 2026（公式）: https://news.microsoft.com/build-2026/
+- Microsoft Build 2026（公式）: https://news.microsoft.com/build-2026/?wt.mc_id=MVP_507439

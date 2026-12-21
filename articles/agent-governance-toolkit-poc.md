@@ -1046,6 +1046,6 @@ https://github.com/microsoft/agent-governance-toolkit
 
 - [Agent Governance Toolkit - GitHub](https://github.com/microsoft/agent-governance-toolkit)
 - [OWASP Top 10 For Agentic Applications 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)
-- [Agent Governance Whitepaper](https://adoption.microsoft.com/files/copilot-studio/Agent-governance-whitepaper.pdf)
-- [Microsoft Agent Framework Overview](https://learn.microsoft.com/en-us/agent-framework/overview/)
-- [Microsoft Agent 365](https://www.microsoft.com/en-us/microsoft-agent-365)
+- [Agent Governance Whitepaper](https://adoption.microsoft.com/files/copilot-studio/Agent-governance-whitepaper.pdf?wt.mc_id=MVP_507439)
+- [Microsoft Agent Framework Overview](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=MVP_507439)
+- [Microsoft Agent 365](https://www.microsoft.com/en-us/microsoft-agent-365?wt.mc_id=MVP_507439)

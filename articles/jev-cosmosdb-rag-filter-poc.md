@@ -38,7 +38,7 @@ Jevを使ってみよう！ということで、以下のようなユースケ�
 
 https://typesafe.ai/blog/introducing-system-one-models-and-jev
 https://docs.typesafe.ai/concepts/system-one
-https://learn.microsoft.com/ja-jp/azure/cosmos-db/nosql/vector-search
+https://learn.microsoft.com/ja-jp/azure/cosmos-db/nosql/vector-search?wt.mc_id=MVP_507439
 
 ---
 
@@ -550,6 +550,6 @@ Jevを単体で呼び出すシンプルなPoCと、Cosmos DBのベクトル検�
 - [System One（公式ドキュメント）](https://docs.typesafe.ai/concepts/system-one)
 - [Classifying RAG passages（TypeSafe公式クックブック）](https://docs.typesafe.ai/cookbooks/classifying_rag_passages)
 - [Python SDK](https://docs.typesafe.ai/sdk/python)
-- [Vector search in Azure Cosmos DB for NoSQL（Microsoft Learn）](https://learn.microsoft.com/azure/cosmos-db/vector-search)
-- [Microsoft Foundry architecture（Microsoft Learn）](https://learn.microsoft.com/azure/foundry/concepts/architecture)
+- [Vector search in Azure Cosmos DB for NoSQL（Microsoft Learn）](https://learn.microsoft.com/azure/cosmos-db/vector-search?wt.mc_id=MVP_507439)
+- [Microsoft Foundry architecture（Microsoft Learn）](https://learn.microsoft.com/azure/foundry/concepts/architecture?wt.mc_id=MVP_507439)
 - [Former OpenAI researcher launches TypeSafe AI with non-text model Jev（KuCoin）](https://www.kucoin.com/news/flash/ex-openai-researcher-launches-typesafe-ai-with-non-text-model-jev)

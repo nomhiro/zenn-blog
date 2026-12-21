@@ -27,11 +27,11 @@ https://zenn.dev/nomhiro/articles/microsoft-foundry-hosted-agent
 
 #### 参考リンク
 
-- [Microsoft Foundry ドキュメント](https://learn.microsoft.com/azure/ai-foundry/)
-- [エージェント開発ライフサイクル](https://learn.microsoft.com/azure/ai-foundry/agents/concepts/development-lifecycle)
-- [ツールカタログ](https://learn.microsoft.com/azure/ai-foundry/agents/concepts/tool-catalog)
-- [ガードレールの概要](https://learn.microsoft.com/azure/ai-foundry/guardrails/guardrails-overview)
-- [評価メトリクス](https://learn.microsoft.com/azure/ai-foundry/concepts/evaluation-metrics-built-in)
+- [Microsoft Foundry ドキュメント](https://learn.microsoft.com/azure/ai-foundry/?wt.mc_id=MVP_507439)
+- [エージェント開発ライフサイクル](https://learn.microsoft.com/azure/ai-foundry/agents/concepts/development-lifecycle?wt.mc_id=MVP_507439)
+- [ツールカタログ](https://learn.microsoft.com/azure/ai-foundry/agents/concepts/tool-catalog?wt.mc_id=MVP_507439)
+- [ガードレールの概要](https://learn.microsoft.com/azure/ai-foundry/guardrails/guardrails-overview?wt.mc_id=MVP_507439)
+- [評価メトリクス](https://learn.microsoft.com/azure/ai-foundry/concepts/evaluation-metrics-built-in?wt.mc_id=MVP_507439)
 
 
 ---
@@ -314,7 +314,7 @@ flowchart TB
 
 かなりの数があるのと、今後も増えていく予定なので、主要なものをピックアップして紹介します。
 詳細は公式ドキュメントをご覧ください。
-https://learn.microsoft.com/ja-jp/azure/ai-foundry/agents/concepts/tool-catalog?view=foundry
+https://learn.microsoft.com/ja-jp/azure/ai-foundry/agents/concepts/tool-catalog?view=foundry&wt.mc_id=MVP_507439
 
 | ツール | 説明 |
 |-------|------|

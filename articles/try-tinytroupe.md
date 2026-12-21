@@ -19,8 +19,8 @@ LLMが登場してから、役割や実行することが異なる複数のAIエ
 ※本画像はGitHubリポジトリより引用 <https://github.com/microsoft/TinyTroupe>
 
 Microsoft Ignite 2024ではトヨタ自動車がマルチエージェントシステム"O-beya"を発表しました。
-https://news.microsoft.com/ja-jp/features/241120-toyota-is-deploying-ai-agents-to-harness-the-collective-wisdom-of-engineers-and-innovate-faster/?msockid=2ded0802190e6e23183c1d4318536fb4
-https://devblogs.microsoft.com/cosmosdb/toyota-motor-corporation-innovates-design-development-with-multi-agent-ai-system-and-cosmos-db/
+https://news.microsoft.com/ja-jp/features/241120-toyota-is-deploying-ai-agents-to-harness-the-collective-wisdom-of-engineers-and-innovate-faster/?msockid=2ded0802190e6e23183c1d4318536fb4&wt.mc_id=MVP_507439
+https://devblogs.microsoft.com/cosmosdb/toyota-motor-corporation-innovates-design-development-with-multi-agent-ai-system-and-cosmos-db/?wt.mc_id=MVP_507439
 AutoGenなどのマルチエージェントのフレームワークは、AI任せでカスタマイズが難しく、業務利用するには難しいと思っていました。
 O-beyaはDurableFunctionsを使い、AIの組み合わせとワークフローが実装できることが強みですね。
 

@@ -26,9 +26,9 @@ https://zenn.dev/nomhiro/articles/microsoft-foundry-agent-poc-20260125
 本記事の内容は **2026年2月1日時点** の情報に基づいています。Foundry は急速に進化しているため、最新情報は公式ドキュメントを参照してください。
 :::
 
-- [What are hosted agents?](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/concepts/hosted-agents?view=foundry)
-- [Work with Hosted Agents in VS Code](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/how-to/vs-code-agents-workflow-pro-code?view=foundry)
-- [Agent Framework Documentation](https://learn.microsoft.com/en-us/agent-framework/)d
+- [What are hosted agents?](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/concepts/hosted-agents?view=foundry&wt.mc_id=MVP_507439)
+- [Work with Hosted Agents in VS Code](https://learn.microsoft.com/en-us/azure/ai-foundry/agents/how-to/vs-code-agents-workflow-pro-code?view=foundry&wt.mc_id=MVP_507439)
+- [Agent Framework Documentation](https://learn.microsoft.com/en-us/agent-framework/?wt.mc_id=MVP_507439)d
 - [Foundry Samples (GitHub)](https://github.com/azure-ai-foundry/foundry-samples)
 - [LangGraph Travel Agent Sample](https://github.com/MSFT-Innovation-Hub-India/LangGraph-Foundry-HostedAgent-TravelAgent)
 
@@ -174,7 +174,7 @@ Hosted Agent と プロンプトベースエージェントでは、課金の仕
 - モデル推論コストは通常通り発生
 :::
 
-詳細な価格は [Foundry 価格ページ](https://azure.microsoft.com/pricing/details/ai-foundry/) を参照してください。
+詳細な価格は [Foundry 価格ページ](https://azure.microsoft.com/pricing/details/ai-foundry/?wt.mc_id=MVP_507439) を参照してください。
 
 ---
 

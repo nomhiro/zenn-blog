@@ -32,7 +32,7 @@ CosmosDB にクルマへのお客様からのフィードバック情報が登�
 - Claude Desktop インストール済み
   - https://claude.ai/download
 - Azure サブスクリプションを持っていること
-  - https://azure.microsoft.com/ja-jp/pricing/purchase-options/azure-account/
+  - https://azure.microsoft.com/ja-jp/pricing/purchase-options/azure-account/?wt.mc_id=MVP_507439
 
 ## CosmosDB の準備
 

@@ -25,7 +25,7 @@ https://zenn.dev/nomhiro/articles/notsupported-eventgrid-to-privateendpoint
 :::
 
 # BlobStorageのChangeFeedの仕組み
-https://learn.microsoft.com/ja-jp/azure/storage/blobs/storage-blob-change-feed?tabs=azure-portal
+https://learn.microsoft.com/ja-jp/azure/storage/blobs/storage-blob-change-feed?tabs=azure-portal&wt.mc_id=MVP_507439
 
 ChangeFeedレコードは、ストレージアカウント内のコンテナにBlobとして保存されます。変更イベントは、変更から数分以内に変更フィードログに書き込まれ、使用可能になります。
 

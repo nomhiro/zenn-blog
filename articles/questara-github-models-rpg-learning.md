@@ -273,5 +273,5 @@ LLM を使った SaaS の料金問題は、OAuth + GitHub Models で消せる。
 
 - [GitHub Models ドキュメント](https://docs.github.com/en/github-models)
 - [OpenAI gpt-5-mini · GitHub Models](https://github.com/marketplace/models/azure-openai/gpt-5-mini)
-- [Microsoft Learn MCP](https://learn.microsoft.com/training/support/mcp)
+- [Microsoft Learn MCP](https://learn.microsoft.com/training/support/mcp?wt.mc_id=MVP_507439)
 - [Model Context Protocol](https://modelcontextprotocol.io/)

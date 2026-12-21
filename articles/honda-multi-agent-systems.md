@@ -15,7 +15,7 @@ https://openreview.net/forum?id=5XNYu4rBe4
 複数の専門LLMエージェントが協力して推論を行う「動的知識統合型のマルチエージェントシステム」が提案されています。
 Hondaの企業文化であり、自由で活発な議論を行う「ワイガヤ」を模擬しています。
 同じ自動車業界であるトヨタ自動車の「O-beya」に近いですね。
-https://news.microsoft.com/ja-jp/features/241120-toyota-is-deploying-ai-agents-to-harness-the-collective-wisdom-of-engineers-and-innovate-faster/
+https://news.microsoft.com/ja-jp/features/241120-toyota-is-deploying-ai-agents-to-harness-the-collective-wisdom-of-engineers-and-innovate-faster/?wt.mc_id=MVP_507439
 
 ホンダが発表した論文「DYNAMIC KNOWLEDGE INTEGRATION IN MULTI‐AGENT SYSTEMS FOR CONTENT INFERENCE」と、トヨタ自動車の「O-beya」を比較しながら、理解を深めたいと思います。
 

@@ -60,7 +60,7 @@ sequenceDiagram
 
 # Microsoft Agent Framework と AG-UI 対応
 
-[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/) は 2025 年 10 月にリリースされた、Microsoft 公式のエージェントフレームワークです。Semantic Kernel と AutoGen が合流したような立ち位置で、Python / .NET 両対応。AG-UI には Python・.NET ともに公式パッケージで対応していて ([公式ドキュメント](https://learn.microsoft.com/agent-framework/integrations/ag-ui/))、7 機能すべてサポートと書かれています (2026 年 5 月時点、`agent-framework-ag-ui 1.0.0rc1`)。
+[Microsoft Agent Framework](https://learn.microsoft.com/agent-framework/?wt.mc_id=MVP_507439) は 2025 年 10 月にリリースされた、Microsoft 公式のエージェントフレームワークです。Semantic Kernel と AutoGen が合流したような立ち位置で、Python / .NET 両対応。AG-UI には Python・.NET ともに公式パッケージで対応していて ([公式ドキュメント](https://learn.microsoft.com/agent-framework/integrations/ag-ui/?wt.mc_id=MVP_507439))、7 機能すべてサポートと書かれています (2026 年 5 月時点、`agent-framework-ag-ui 1.0.0rc1`)。
 
 最小構成のサーバは、ほんとに数行で立ちます
 ```python
@@ -325,7 +325,7 @@ MAF の HITL の正しい wire format を見つけるのに、なかなか苦労
 2. `confirm_changes` の `tool_call_id` を `function_approvals[].id` に入れる → `Rejected approval response: no matching pending approval request` で拒否
 3. `CustomEvent("function_approval_request")` の `value.id` を `function_approvals[].id` に入れる → ✅ **これが正解**
 
-ドキュメントには書いていなかったので、`agent_framework_ag_ui` のソース (`_run_common.py`、`_message_adapters.py`) を読んでようやく辿り着きました。Microsoft Learn の[該当ページ](https://learn.microsoft.com/agent-framework/integrations/ag-ui/human-in-the-loop) に追記提案中です。
+ドキュメントには書いていなかったので、`agent_framework_ag_ui` のソース (`_run_common.py`、`_message_adapters.py`) を読んでようやく辿り着きました。Microsoft Learn の[該当ページ](https://learn.microsoft.com/agent-framework/integrations/ag-ui/human-in-the-loop?wt.mc_id=MVP_507439) に追記提案中です。
 
 ## C. declaration-only tool は client 側で tool message を入れる
 
@@ -408,7 +408,7 @@ PoC を通して見えた「何が動いて、何が動かなくて、なぜ動�
 
 # 参考
 
-- [Microsoft Agent Framework: AG-UI Integration](https://learn.microsoft.com/agent-framework/integrations/ag-ui/)
+- [Microsoft Agent Framework: AG-UI Integration](https://learn.microsoft.com/agent-framework/integrations/ag-ui/?wt.mc_id=MVP_507439)
 - [AG-UI Protocol](https://docs.ag-ui.com/)
 - [Microsoft Agent Framework GitHub](https://github.com/microsoft/agent-framework)
 - [Issue #5941: Multi-turn tool calls fail (本 PoC で報告)](https://github.com/microsoft/agent-framework/issues/5941)

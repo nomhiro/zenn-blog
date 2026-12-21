@@ -12,7 +12,7 @@ Microsoft 365 Copilot が「あなたの会議の内容を踏まえると…」�
 
 そして Microsoft が 2026年1月にパブリックプレビューとして公開した **Work IQ CLI** は、この Work IQ のインテリジェンスを**開発者のターミナルで使える**ツールです。メールや会議、ドキュメント、Teams メッセージ、組織情報に自然言語でアクセスできます。
 
-https://learn.microsoft.com/ja-jp/microsoft-365/copilot/extensibility/workiq-overview
+https://learn.microsoft.com/ja-jp/microsoft-365/copilot/extensibility/workiq-overview?wt.mc_id=MVP_507439
 
 本記事では、まず **前半** で Work IQ CLI を実際にセットアップして動かします。
 **後半** では、GitHub Copilot のカスタマイズ階層（Custom Instructions / Prompt Files / Custom Agents）と組み合わせることで、**属人化しがちなプロンプトや業務知識を Git 管理し、チームで共有して効率化する**ことができます。
@@ -23,11 +23,11 @@ https://learn.microsoft.com/ja-jp/microsoft-365/copilot/extensibility/workiq-ove
 
 ### 参考情報
 
-- [A closer look at Work IQ - Microsoft Tech Community](https://techcommunity.microsoft.com/blog/microsoft365copilotblog/a-closer-look-at-work-iq/4499789)
-- [Microsoft Work IQ CLI（preview） - Microsoft Learn](https://learn.microsoft.com/ja-jp/microsoft-365/copilot/extensibility/workiq-overview)
-- [Work IQ MCP overview（preview） - Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-copilot-studio/use-work-iq)
+- [A closer look at Work IQ - Microsoft Tech Community](https://techcommunity.microsoft.com/blog/microsoft365copilotblog/a-closer-look-at-work-iq/4499789?wt.mc_id=MVP_507439)
+- [Microsoft Work IQ CLI（preview） - Microsoft Learn](https://learn.microsoft.com/ja-jp/microsoft-365/copilot/extensibility/workiq-overview?wt.mc_id=MVP_507439)
+- [Work IQ MCP overview（preview） - Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-copilot-studio/use-work-iq?wt.mc_id=MVP_507439)
 - [Microsoft Work IQ GitHub リポジトリ](https://github.com/microsoft/work-iq-mcp)
-- [Bringing work context to your code in GitHub Copilot - Microsoft Developer Blog](https://developer.microsoft.com/blog/bringing-work-context-to-your-code-in-github-copilot)
+- [Bringing work context to your code in GitHub Copilot - Microsoft Developer Blog](https://developer.microsoft.com/blog/bringing-work-context-to-your-code-in-github-copilot?wt.mc_id=MVP_507439)
 
 ---
 
@@ -37,7 +37,7 @@ https://learn.microsoft.com/ja-jp/microsoft-365/copilot/extensibility/workiq-ove
 
 本記事のメインは Work IQ CLI ですが、その前に「Work IQ」自体が何なのかを押さえておきましょう。
 
-https://techcommunity.microsoft.com/blog/microsoft365copilotblog/a-closer-look-at-work-iq/4499789
+https://techcommunity.microsoft.com/blog/microsoft365copilotblog/a-closer-look-at-work-iq/4499789?wt.mc_id=MVP_507439
 
 > Work IQ is the intelligence layer that personalizes Microsoft 365 Copilot to you and your organization.
 > （Work IQ は、Microsoft 365 Copilot をあなたと組織に合わせてパーソナライズするインテリジェンスレイヤーです。）
@@ -476,11 +476,11 @@ Work IQ CLI や、もちろんMicrosoft Copilot, Coworkは単体でも十分使�
 
 # 参考リンク
 
-- [A closer look at Work IQ - Microsoft Tech Community](https://techcommunity.microsoft.com/blog/microsoft365copilotblog/a-closer-look-at-work-iq/4499789)
-- [Microsoft Work IQ CLI（preview） - Microsoft Learn](https://learn.microsoft.com/ja-jp/microsoft-365/copilot/extensibility/workiq-overview)
-- [Work IQ MCP overview（preview） - Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-copilot-studio/use-work-iq)
+- [A closer look at Work IQ - Microsoft Tech Community](https://techcommunity.microsoft.com/blog/microsoft365copilotblog/a-closer-look-at-work-iq/4499789?wt.mc_id=MVP_507439)
+- [Microsoft Work IQ CLI（preview） - Microsoft Learn](https://learn.microsoft.com/ja-jp/microsoft-365/copilot/extensibility/workiq-overview?wt.mc_id=MVP_507439)
+- [Work IQ MCP overview（preview） - Microsoft Learn](https://learn.microsoft.com/en-us/microsoft-copilot-studio/use-work-iq?wt.mc_id=MVP_507439)
 - [Microsoft Work IQ GitHub リポジトリ](https://github.com/microsoft/work-iq-mcp)
-- [Bringing work context to your code in GitHub Copilot - Microsoft Developer Blog](https://developer.microsoft.com/blog/bringing-work-context-to-your-code-in-github-copilot)
+- [Bringing work context to your code in GitHub Copilot - Microsoft Developer Blog](https://developer.microsoft.com/blog/bringing-work-context-to-your-code-in-github-copilot?wt.mc_id=MVP_507439)
 - [GitHub Copilot Custom Instructions - VS Code Docs](https://code.visualstudio.com/docs/copilot/customization/custom-instructions)
 - [Prompt Files - VS Code Docs](https://code.visualstudio.com/docs/copilot/customization/prompt-files)
 - [Creating Custom Agents - GitHub Docs](https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/create-custom-agents)

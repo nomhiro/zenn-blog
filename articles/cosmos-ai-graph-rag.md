@@ -28,7 +28,7 @@ published: false
 
 # Azure Cosmos DB AI Graph
 CosmosDBの公式ページを見ていたら、CosmosAIGraphなるものがありましたので、調べてみようと思ったのがきっかけです。
-https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/cosmos-ai-graph
+https://learn.microsoft.com/ja-jp/azure/cosmos-db/gen-ai/cosmos-ai-graph?wt.mc_id=MVP_507439
 
 ## CosmosAIGraphとは
 CosmosAIGraphは、以下のようなコスト効果の高いパフォーマンスソリューションです。
@@ -294,7 +294,7 @@ PyPi の JSON ファイルは、https://pypi.org/pypi/{libname}/json のよう�
 ## 開発環境の前提
 - Python 3.12.x
 - OpenJDKのJava21（グラフマイクロサービス）
-  - https://learn.microsoft.com/en-us/java/openjdk/download#openjdk-21
+  - https://learn.microsoft.com/en-us/java/openjdk/download?wt.mc_id=MVP_507439#openjdk-21
 - Gradle Build Tool 8.12
 
 ## Cosmos DB の設定

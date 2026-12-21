@@ -73,7 +73,7 @@ Canvasは、Copilot Appの右側で**人とCopilotが同じデータを見て編
 - 人が編集したあとに古い版から保存しようとすると拒否され、競合を防げる
 - 工程名やAgent設計の調整は**Canvas**、レーンや分岐の追加は**Chat**と役割を分けられる
 
-なお、Microsoft Learnの[Hosted Agentのクイックスタート](https://learn.microsoft.com/ja-jp/azure/foundry/agents/quickstarts/quickstart-hosted-agent)にあるMicrosoft Foundry Canvasとは別物です。自作Canvasを作る場合は、[GitHub公式のCanvas拡張ガイド](https://docs.github.com/ja/copilot/how-tos/github-copilot-app/working-with-canvas-extensions)の `/create-canvas` から始められます。
+なお、Microsoft Learnの[Hosted Agentのクイックスタート](https://learn.microsoft.com/ja-jp/azure/foundry/agents/quickstarts/quickstart-hosted-agent?wt.mc_id=MVP_507439)にあるMicrosoft Foundry Canvasとは別物です。自作Canvasを作る場合は、[GitHub公式のCanvas拡張ガイド](https://docs.github.com/ja/copilot/how-tos/github-copilot-app/working-with-canvas-extensions)の `/create-canvas` から始められます。
 
 ## 興味があればこのCanvasを試してみてください！
 

@@ -228,7 +228,7 @@ endpoints:
 ※ 複数のRSSフィードを読み込むと、複数の「サイト」を横断して検索が可能になります。特定のサイトに検索範囲を限定する場合は`config_nlweb.yaml`で設定します。
 
 **今回は、Azureの更新情報のサイトのRSSを使います。**
-https://azure.microsoft.com/ja-jp/updates/
+https://azure.microsoft.com/ja-jp/updates/?wt.mc_id=MVP_507439
 
 ```sh
 python -m tools.db_load https://www.microsoft.com/releasecommunications/api/v2/azure/rss azure-update

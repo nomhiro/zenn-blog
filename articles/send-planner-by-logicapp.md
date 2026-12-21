@@ -16,19 +16,19 @@ Microsoft Plannerは、Microsoft 365の一部として提供されるタスク�
 **何らかのWebアプリなどからシステム的にPlannerと連携するには、API経由で登録したいです。**
 主に2つの方法がありそうです。
 - GraphAPIを使う
-  - @[card](https://learn.microsoft.com/ja-jp/graph/planner-concept-overview)
+  - @[card](https://learn.microsoft.com/ja-jp/graph/planner-concept-overview?wt.mc_id=MVP_507439)
 - **LogicAppを使う**
-  - @[card](https://learn.microsoft.com/ja-jp/connectors/planner/)
+  - @[card](https://learn.microsoft.com/ja-jp/connectors/planner/?wt.mc_id=MVP_507439)
 
 この記事では、LogicAppを使ったPlannerへのタスク登録を行います。
 
 # Microsoft Plannerを使う
 
 Microsoft 365を契約している場合、Microsoft Plannerを使うことができます。
-https://www.microsoft.com/ja-jp/microsoft-365/planner/microsoft-planner-plans-and-pricing
+https://www.microsoft.com/ja-jp/microsoft-365/planner/microsoft-planner-plans-and-pricing?wt.mc_id=MVP_507439
 
 契約していない場合、試用版のMicrosoft Plannerを使います。
-https://www.microsoft.com/ja-jp/microsoft-365/planner/microsoft-planner?msockid=3af131bd8d5365ea342825718cd86476
+https://www.microsoft.com/ja-jp/microsoft-365/planner/microsoft-planner?msockid=3af131bd8d5365ea342825718cd86476&wt.mc_id=MVP_507439
 
 :::details 試用版のMicrosoft Plannerを使う手順
 
@@ -161,7 +161,7 @@ HTTPTriggerの次にPlannerにタスク登録する処理を追加します。
 - 値を大きくすると優先度が低い。0 が最優先度、10 が最低の優先度
 - Plannerでは、0 と 1 の値を 「緊急」、2、3 および 4 を 「重要」、5、6 および 7 を 「中」、8、9 および 10を 「低」 と解釈する。
 
-@[card](https://learn.microsoft.com/ja-jp/connectors/planner/#%E3%82%BF%E3%82%B9%E3%82%AF%E3%82%92%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B-(%E3%83%97%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC))
+@[card](https://learn.microsoft.com/ja-jp/connectors/planner/?wt.mc_id=MVP_507439#%E3%82%BF%E3%82%B9%E3%82%AF%E3%82%92%E4%BD%9C%E6%88%90%E3%81%99%E3%82%8B-(%E3%83%97%E3%83%AC%E3%83%93%E3%83%A5%E3%83%BC))
 :::
 
 Plannerにサインインします。
