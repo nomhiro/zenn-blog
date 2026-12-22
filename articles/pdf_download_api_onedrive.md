@@ -6,7 +6,7 @@ topics: []
 published: false
 ---
 
-https://learn.microsoft.com/ja-jp/onedrive/developer/rest-api/api/driveitem_get_content_format?view=odsp-graph-online
+https://learn.microsoft.com/ja-jp/onedrive/developer/rest-api/api/driveitem_get_content_format?view=odsp-graph-online&wt.mc_id=MVP_507439
 
 # Entra ID でアプリ登録する
 「アプリの登録」画面から「新規登録」します。

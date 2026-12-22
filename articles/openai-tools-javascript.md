@@ -31,7 +31,7 @@ OpenAI関連のアップデートは頻繁なので、調べる際は記事が�
 :::
 
 Azureのページはこちらです。Pythonを使ったサンプルが掲載されています。
-https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/function-calling?tabs=python
+https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/function-calling?tabs=python&wt.mc_id=MVP_507439
 Function Callingの概要を知りたい方はこちら！
 https://zenn.dev/microsoft/articles/azure-openai-add-function-calling
 toolsプロパティに変更になった内容についてはこちらで述べられてます。

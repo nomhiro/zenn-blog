@@ -66,7 +66,7 @@ Foundry のドキュメントでは、評価をライフサイクルの3段階�
 | リリース前の評価 | 自前データで品質・安全性を確かめる | 評価（Evals API）、評価器カタログ、合成データ生成、Cluster analysis、比較、AI Red Teaming、Agent Optimizer |
 | リリース後の監視 | 本番トラフィックで劣化に気づく | 継続評価、定期評価、モニターダッシュボード、アラート、定期 Red Teaming |
 
-https://learn.microsoft.com/azure/foundry/concepts/observability
+https://learn.microsoft.com/azure/foundry/concepts/observability?wt.mc_id=MVP_507439
 
 ![](/images/foundry-eval-driven-agent-dev/overview-lifecycle.png)
 
@@ -111,11 +111,11 @@ https://learn.microsoft.com/azure/foundry/concepts/observability
 | テキスト類似度 | F1、BLEU、ROUGE、METEOR など | 正解文との近さ |
 | OpenAI grader | `label_model`、`score_model`、`string_check`、`text_similarity` | OpenAI 互換の評価器 |
 
-https://learn.microsoft.com/azure/foundry/concepts/built-in-evaluators
+https://learn.microsoft.com/azure/foundry/concepts/built-in-evaluators?wt.mc_id=MVP_507439
 
 エージェント向けの評価器は、Task Completion や Task Adherence など多くがまだ preview です。
 
-https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/agent-evaluators
+https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/agent-evaluators?wt.mc_id=MVP_507439
 
 ### カスタムの評価器
 
@@ -126,7 +126,7 @@ https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/agent-e
 | エンドポイントベース | 自前の HTTP エンドポイントで採点する |
 | Rubric | 採点項目（dimension）と重みを定義し、LLM が項目ごとに採点する |
 
-https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/custom-evaluators
+https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/custom-evaluators?wt.mc_id=MVP_507439
 
 ![](/images/foundry-eval-driven-agent-dev/overview-evaluators.png)
 
@@ -136,7 +136,7 @@ https://learn.microsoft.com/azure/foundry/concepts/evaluation-evaluators/custom-
 
 > ルーブリック エバリュエーターは、LLM をジャッジとして使用して、定義したカスタムの加重条件に対してエージェントまたはモデルの応答をスコア付けします。
 
-https://learn.microsoft.com/ja-jp/azure/foundry/concepts/evaluation-evaluators/rubric-evaluators
+https://learn.microsoft.com/ja-jp/azure/foundry/concepts/evaluation-evaluators/rubric-evaluators?wt.mc_id=MVP_507439
 
 学校の先生が作る「ルーブリック（評価規準表）」そのままのイメージです。「根拠に基づいているか：配点10」「丁寧な言葉づかいか：配点3」のように、自分たちの業務で大事なことを採点項目にして、重みを付けるわけです。
 
@@ -184,7 +184,7 @@ Rubric は preview です。ポータル上の表示とドキュメント（2026
 | モニター | エージェントの「モニター」タブで、トークン、レイテンシ、成功率、評価スコアを見る |
 | アラート | 継続評価の合格率が閾値を下回ったら Azure Monitor で通知する |
 
-https://learn.microsoft.com/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard
+https://learn.microsoft.com/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard?wt.mc_id=MVP_507439
 
 定期評価と継続評価の違いは、健康診断に例えると分かりやすいです。
 
@@ -627,7 +627,7 @@ v2 を検証用セットで3回評価して、v1 と比べました。
 
 ただ、全体の差は **+0.020** です。Agent Optimizer のドキュメントには「0.03 未満はノイズ」という目安があります。これは改善と言っていいのでしょうか。
 
-https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview
+https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview?wt.mc_id=MVP_507439
 
 ### ポータルの比較では「結果不確定」
 
@@ -705,7 +705,7 @@ Optimizer のベースライン（0.652）は、自分で測った v1 の Rubric
 
 +0.075 は、ドキュメントの目安では「0.03〜0.10：中程度の改善。デプロイする価値あり」の範囲です。
 
-https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview
+https://learn.microsoft.com/azure/foundry/agents/concepts/agent-optimizer-overview?wt.mc_id=MVP_507439
 
 「変更点の表示」で、ベースラインとの差分が見られます。
 
@@ -807,7 +807,7 @@ project_client.evaluation_rules.create_or_update(
 
 `max_hourly_runs` の既定は 100 です。検証なので 20 に絞りました。
 
-https://learn.microsoft.com/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard
+https://learn.microsoft.com/azure/foundry/observability/how-to/how-to-monitor-agents-dashboard?wt.mc_id=MVP_507439
 
 定期評価は、スケジュールに「どの eval を、どのデータで回すか」を持たせます。今回は、検証用セットの24問を毎時エージェントに投げる設定にしました。エージェントのバージョンを指定しないので、その時点で有効なバージョンが採点されます。
 

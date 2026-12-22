@@ -10,7 +10,7 @@ published: true
 
 2026年5月に Azure Cosmos DB Shell のパブリックプレビューが発表されました。VS Code 拡張として動く CLI/シェルなのですが、**MCP サーバー機能** も同梱されています。
 
-https://devblogs.microsoft.com/cosmosdb/azure-cosmos-db-shell-public-preview-ai-mcp-cli/
+https://devblogs.microsoft.com/cosmosdb/azure-cosmos-db-shell-public-preview-ai-mcp-cli/?wt.mc_id=MVP_507439
 
 つまり、VS Code の GitHub Copilot から「Cosmos DB に対してクエリを叩く道具」としてエージェントに渡せる、ということですね。
 
@@ -22,9 +22,9 @@ https://devblogs.microsoft.com/cosmosdb/azure-cosmos-db-shell-public-preview-ai-
 
 ### 参考情報
 
-- [Azure Cosmos DB Shell Public Preview 発表記事](https://devblogs.microsoft.com/cosmosdb/azure-cosmos-db-shell-public-preview-ai-mcp-cli/)
+- [Azure Cosmos DB Shell Public Preview 発表記事](https://devblogs.microsoft.com/cosmosdb/azure-cosmos-db-shell-public-preview-ai-mcp-cli/?wt.mc_id=MVP_507439)
 - [Cosmos DB Shell GitHub リポジトリ](https://github.com/Azure/CosmosDBShell)
-- [Cosmos DB Shell ドキュメント](https://learn.microsoft.com/en-us/azure/cosmos-db/shell/overview)
+- [Cosmos DB Shell ドキュメント](https://learn.microsoft.com/en-us/azure/cosmos-db/shell/overview?wt.mc_id=MVP_507439)
 
 ---
 

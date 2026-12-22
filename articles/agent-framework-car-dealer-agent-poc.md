@@ -10,7 +10,7 @@ published: false
 
 # はじめに
 2025年10月に、MicrosoftからAgent Frameworkがリリースされました。従来、Microsoft関連のAIオーケストレーター層としてSemanticKernelとAutoGenがありました。これらを統合したFrameworkです。
-https://learn.microsoft.com/ja-jp/agent-framework/overview/agent-framework-overview
+https://learn.microsoft.com/ja-jp/agent-framework/overview/agent-framework-overview?wt.mc_id=MVP_507439
 
 概要について、詳しくはMicrosoftのdaka-sanのブログ記事をご覧ください。
 https://zenn.dev/microsoft/articles/f0a05ba54a5df4
@@ -285,7 +285,7 @@ async with AzureAIAgentClient(async_credential=credential).create_agent(
 ワークフローで定義できるので、**複雑な分岐やループも表現可能**です。実業務で決まった工程がある場合に有用だと思います。
 実例だと TOYOTA O-beya の思想ですね。
 
-https://devblogs.microsoft.com/cosmosdb/toyota-motor-corporation-innovates-design-development-with-multi-agent-ai-system-and-cosmos-db/」
+https://devblogs.microsoft.com/cosmosdb/toyota-motor-corporation-innovates-design-development-with-multi-agent-ai-system-and-cosmos-db/?wt.mc_id=MVP_507439」
 
 Workflow の種類にはこれらがあります。
 
@@ -963,5 +963,5 @@ Agent Framework自体の話ではなく一般的な話ですが、エージェ�
 
 - [Microsoft Agent Framework - GitHub](https://github.com/microsoft/agent-framework)
 - [Model Context Protocol 公式](https://modelcontextprotocol.io/)
-- [Azure Functions - generic_trigger ドキュメント](https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-mcp)
-- [Azure OpenAI Service](https://learn.microsoft.com/en-us/azure/ai-services/openai/)
+- [Azure Functions - generic_trigger ドキュメント](https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-mcp?wt.mc_id=MVP_507439)
+- [Azure OpenAI Service](https://learn.microsoft.com/en-us/azure/ai-services/openai/?wt.mc_id=MVP_507439)

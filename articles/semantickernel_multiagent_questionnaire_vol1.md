@@ -28,7 +28,7 @@ https://github.com/mcasalaina/QuestionnaireMultiagent
 
 ## 前提
 - .NET Core 8.0をインストールしておきます。
-https://dotnet.microsoft.com/en-us/download/dotnet/8.0
+https://dotnet.microsoft.com/en-us/download/dotnet/8.0?wt.mc_id=MVP_507439
 
 - VSCodeで実行するための、「ms-dotnettools.csharp」Extensionをインストールしておきます。
 
@@ -46,7 +46,7 @@ Azure OpenAIのモデルはGPT4oを使いました。
 
 
 :::details Bing SearchのAPIキーの取得方法
-https://learn.microsoft.com/ja-jp/bing/search-apis/bing-web-search/create-bing-search-service-resource
+https://learn.microsoft.com/ja-jp/bing/search-apis/bing-web-search/create-bing-search-service-resource?wt.mc_id=MVP_507439
 Azure PortalでBing Searchのリソースを作成します。
 ![](/images/semantickernel_multiagent_questionnaire_vol1/2024-07-28-22-08-06.png)
 

@@ -24,7 +24,7 @@ published: false
 
 ## Cliptchampって？
 Microsoftの動画作成ツールです。
-https://www.microsoft.com/ja-jp/microsoft-365/clipchamp
+https://www.microsoft.com/ja-jp/microsoft-365/clipchamp?wt.mc_id=MVP_507439
 
 CliptchampはWindows11で標準で搭載されています。
 
@@ -74,7 +74,7 @@ CliptchampはWindows11で標準で搭載されています。
 
 # Text Blurrerにも大変お世話になりました
 Edgeブラウザを利用していました。Text BlurrerはEdgeブラウザの拡張機能です。Webブラウザに表示されている中で、公開したくない文字列にぼかしをかけることができます。
-https://microsoftedge.microsoft.com/addons/detail/text-blurrer/ignhinbnamdnglcofbcconhndfilnmpj
+https://microsoftedge.microsoft.com/addons/detail/text-blurrer/ignhinbnamdnglcofbcconhndfilnmpj?wt.mc_id=MVP_507439
 
 # おわりに
 

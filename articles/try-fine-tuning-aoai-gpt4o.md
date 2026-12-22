@@ -243,5 +243,5 @@ Azure AI Foundry (旧AI Studio)から画面でポチポチするだけなんで�
 
 
 ### 参考にしたページ
-https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/fine-tuning
+https://learn.microsoft.com/ja-jp/azure/ai-services/openai/how-to/fine-tuning?wt.mc_id=MVP_507439
 

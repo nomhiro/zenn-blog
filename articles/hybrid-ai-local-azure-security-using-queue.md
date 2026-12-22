@@ -228,7 +228,7 @@ flowchart TB
 ## Azure AI Foundry Agent Frameworkとは
 
 Azure AI Foundry Agent Frameworkは、Microsoftが提供するAIエージェント開発フレームワークです。LLMに「ツール」を持たせ、自律的にタスクを実行させることができます。
-https://learn.microsoft.com/ja-jp/agent-framework/overview/agent-framework-overview
+https://learn.microsoft.com/ja-jp/agent-framework/overview/agent-framework-overview?wt.mc_id=MVP_507439
 
 本実装では、`@ai_function`デコレータを使用してツールを定義し、エージェントに持たせています。
 
@@ -678,9 +678,9 @@ Azure Storage Queue方式により、以下の利点を実現しました：
 
 # 参考リンク
 
-- [Hybrid AI using Foundry Local, Microsoft Foundry and the Agent Framework - Part 1](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/hybrid-ai-using-foundry-local-microsoft-foundry-and-the-agent-framework---part-1/4470813)
-- [Hybrid AI using Foundry Local, Microsoft Foundry and the Agent Framework - Part 2](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/hybrid-ai-using-foundry-local-microsoft-foundry-and-the-agent-framework---part-2/4471983)
-- [Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/)
-- [Azure AI Agent Framework](https://learn.microsoft.com/azure/ai-foundry/agent-framework/)
-- [Azure Storage Queue Documentation](https://learn.microsoft.com/azure/storage/queues/)
-- [Azure Storage Queue Python SDK](https://learn.microsoft.com/python/api/azure-storage-queue/)
+- [Hybrid AI using Foundry Local, Microsoft Foundry and the Agent Framework - Part 1](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/hybrid-ai-using-foundry-local-microsoft-foundry-and-the-agent-framework---part-1/4470813?wt.mc_id=MVP_507439)
+- [Hybrid AI using Foundry Local, Microsoft Foundry and the Agent Framework - Part 2](https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/hybrid-ai-using-foundry-local-microsoft-foundry-and-the-agent-framework---part-2/4471983?wt.mc_id=MVP_507439)
+- [Microsoft Foundry Local](https://learn.microsoft.com/azure/ai-foundry/foundry-local/?wt.mc_id=MVP_507439)
+- [Azure AI Agent Framework](https://learn.microsoft.com/azure/ai-foundry/agent-framework/?wt.mc_id=MVP_507439)
+- [Azure Storage Queue Documentation](https://learn.microsoft.com/azure/storage/queues/?wt.mc_id=MVP_507439)
+- [Azure Storage Queue Python SDK](https://learn.microsoft.com/python/api/azure-storage-queue/?wt.mc_id=MVP_507439)

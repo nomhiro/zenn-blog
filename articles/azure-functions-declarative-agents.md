@@ -25,7 +25,7 @@ https://github.com/Azure-Samples/functions-markdown-agent
 
 ### 参考情報
 
-- [Host Declarative Markdown-Based Agents on Azure Functions](https://techcommunity.microsoft.com/blog/appsonazureblog/host-declarative-markdown-based-agents-on-azure-functions/4496038)
+- [Host Declarative Markdown-Based Agents on Azure Functions](https://techcommunity.microsoft.com/blog/appsonazureblog/host-declarative-markdown-based-agents-on-azure-functions/4496038?wt.mc_id=MVP_507439)
 - [Azure-Samples/functions-markdown-agent（公式サンプルリポジトリ）](https://github.com/Azure-Samples/functions-markdown-agent)
 
 ---
@@ -545,9 +545,9 @@ Declarative Agents のユースケースの一つは「**個人の暗黙知を�
 
 # 参考リンク
 
-- [Host Declarative Markdown-Based Agents on Azure Functions](https://techcommunity.microsoft.com/blog/appsonazureblog/host-declarative-markdown-based-agents-on-azure-functions/4496038)
+- [Host Declarative Markdown-Based Agents on Azure Functions](https://techcommunity.microsoft.com/blog/appsonazureblog/host-declarative-markdown-based-agents-on-azure-functions/4496038?wt.mc_id=MVP_507439)
 - [Azure-Samples/functions-markdown-agent（公式サンプルリポジトリ）](https://github.com/Azure-Samples/functions-markdown-agent)
-- [Use AI tools and models in Azure Functions](https://learn.microsoft.com/en-us/azure/azure-functions/functions-create-ai-enabled-apps)
-- [MCP Binding Extension](https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-mcp)
-- [Durable Agent（Agent Framework統合）](https://learn.microsoft.com/en-us/agent-framework/integrations/azure-functions)
-- [OpenAI Binding Extension](https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai)
+- [Use AI tools and models in Azure Functions](https://learn.microsoft.com/en-us/azure/azure-functions/functions-create-ai-enabled-apps?wt.mc_id=MVP_507439)
+- [MCP Binding Extension](https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-mcp?wt.mc_id=MVP_507439)
+- [Durable Agent（Agent Framework統合）](https://learn.microsoft.com/en-us/agent-framework/integrations/azure-functions?wt.mc_id=MVP_507439)
+- [OpenAI Binding Extension](https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-openai?wt.mc_id=MVP_507439)

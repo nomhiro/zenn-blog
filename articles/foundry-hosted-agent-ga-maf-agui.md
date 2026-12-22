@@ -16,7 +16,7 @@ GitHub Copilot App で**構築**し、Microsoft IQ で**組織の知識に接続
 > 本記事では、その中心にある **Run**（Hosted Agent）に焦点を当て、[前回記事（2026年2月時点）](https://zenn.dev/nomhiro/articles/microsoft-foundry-hosted-agent)からの差分を整理します。そのうえで、MAF（Microsoft Agent Framework）で作った予約アシスタント（推論＋ツール呼び出し）を、**そのまま Hosted Agent に載せる** PoC をハンズオンでやってみます。
 
 📖
-https://azure.microsoft.com/en-us/blog/frontier-models-and-production-agents-advancing-microsoft-foundry-for-the-agentic-era/
+https://azure.microsoft.com/en-us/blog/frontier-models-and-production-agents-advancing-microsoft-foundry-for-the-agentic-era/?wt.mc_id=MVP_507439
 https://x.com/jeffhollan
 
 :::message
@@ -41,10 +41,10 @@ GAとなり、「前回ローカルで作った MAF のエージェントを、H
 https://zenn.dev/nomhiro/articles/maf-ag-ui-generative-ui-poc
 
 📖
-https://azure.microsoft.com/en-us/blog/frontier-models-and-production-agents-advancing-microsoft-foundry-for-the-agentic-era/
+https://azure.microsoft.com/en-us/blog/frontier-models-and-production-agents-advancing-microsoft-foundry-for-the-agentic-era/?wt.mc_id=MVP_507439
 https://x.com/jeffhollan
 https://x.com/satyanadella
-https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents
+https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents?wt.mc_id=MVP_507439
 
 ---
 
@@ -67,8 +67,8 @@ Hosted Agent は、**自分で書いたエージェントのコードをコン�
 - **ステートフルなワークロードを動かしたい**：`$HOME` と `/files` でターンをまたいで状態を保持したい。
 
 📖
-https://learn.microsoft.com/ja-jp/azure/foundry/agents/overview
-https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents
+https://learn.microsoft.com/ja-jp/azure/foundry/agents/overview?wt.mc_id=MVP_507439
+https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents?wt.mc_id=MVP_507439
 
 ---
 
@@ -85,8 +85,8 @@ https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents
 **特定のハーネスやモデルにロックインされない** というのがいいですね。
 
 📖
-https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents
-https://devblogs.microsoft.com/foundry/introducing-the-new-hosted-agents-in-foundry-agent-service-secure-scalable-compute-built-for-agents/
+https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents?wt.mc_id=MVP_507439
+https://devblogs.microsoft.com/foundry/introducing-the-new-hosted-agents-in-foundry-agent-service-secure-scalable-compute-built-for-agents/?wt.mc_id=MVP_507439
 
 ### セッション単位の VM 分離サンドボックス（本モデルの目玉）
 
@@ -95,8 +95,8 @@ https://devblogs.microsoft.com/foundry/introducing-the-new-hosted-agents-in-foun
 これがなぜ重要かというと、**任意のコードを実行するエージェント**（コーディングエージェント等）では、ユーザーAのセッションでユーザーBのデータを覗けてしまう事故が致命的だからです。セッションごとにサンドボックスが分かれることで、任意コード実行でもクロスセッションのデータ漏洩が起きません。
 
 📖
-https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents
-https://devblogs.microsoft.com/foundry/introducing-the-new-hosted-agents-in-foundry-agent-service-secure-scalable-compute-built-for-agents/
+https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents?wt.mc_id=MVP_507439
+https://devblogs.microsoft.com/foundry/introducing-the-new-hosted-agents-in-foundry-agent-service-secure-scalable-compute-built-for-agents/?wt.mc_id=MVP_507439
 https://www.neowin.net/news/microsoft-launches-hosted-agents-in-foundry-with-secure-sandboxes/
 https://ankitbko.github.io/blog/2026/05/hosted-agents-part-1/
 
@@ -107,7 +107,7 @@ https://ankitbko.github.io/blog/2026/05/hosted-agents-part-1/
 - コールドスタートにかかる時間は読みやすく、再開時にはセッションの状態（`$HOME` / `/files`）が復元される。
 
 📖
-https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents
+https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents?wt.mc_id=MVP_507439
 
 ### 状態の永続化
 
@@ -115,7 +115,7 @@ https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents
 - 会話履歴は Foundry 側に保存され、ポータル / API / Teams など**チャネルをまたいで同じ会話にアクセス**できる。
 
 📖
-https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents
+https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents?wt.mc_id=MVP_507439
 
 ### 専用 ID とエンドポイントの自動発行
 
@@ -124,8 +124,8 @@ https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents
 - 前回の[ツール認証記事](https://zenn.dev/nomhiro/articles/microsoft-foundry-tool-auth)で扱った「開発中はProject共有ID、公開後はAgent固有ID」の設計がここにつながる。
 
 📖
-https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents
-https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/agent-identity
+https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents?wt.mc_id=MVP_507439
+https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/agent-identity?wt.mc_id=MVP_507439
 
 ### 組み込みの可観測性・バージョニング・ネットワーク
 
@@ -134,16 +134,16 @@ https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/agent-identity
 - **ネットワーク**：ネットワーク分離リソース内でのデプロイ、VNet 送信、プライベート ACR（2026/6/25以降作成のプロジェクト）に対応。
 
 📖
-https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents
-https://learn.microsoft.com/en-us/azure/foundry/concepts/general-availability
+https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents?wt.mc_id=MVP_507439
+https://learn.microsoft.com/en-us/azure/foundry/concepts/general-availability?wt.mc_id=MVP_507439
 
 ### 本番SLA（GAで追加）
 
 GAに伴い、SLA・エンタープライズサポート付きで本番運用に使える扱いになりました。SLAの具体値は公式ページで要確認です。
 
 📖
-https://azure.microsoft.com/en-us/blog/frontier-models-and-production-agents-advancing-microsoft-foundry-for-the-agentic-era/
-https://azure.microsoft.com/pricing/details/foundry-agent-service/
+https://azure.microsoft.com/en-us/blog/frontier-models-and-production-agents-advancing-microsoft-foundry-for-the-agentic-era/?wt.mc_id=MVP_507439
+https://azure.microsoft.com/pricing/details/foundry-agent-service/?wt.mc_id=MVP_507439
 
 ---
 
@@ -189,8 +189,8 @@ Hosted Agent は複数のプロトコルを選べます。会話エージェン�
 | 可観測性 | 推論・ツール呼び出しのトレース | `azd ai agent monitor`（OTel スパン） |
 
 📖
-https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents
-https://learn.microsoft.com/en-us/agent-framework/hosting/foundry-hosted-agent
+https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents?wt.mc_id=MVP_507439
+https://learn.microsoft.com/en-us/agent-framework/hosting/foundry-hosted-agent?wt.mc_id=MVP_507439
 https://zenn.dev/nomhiro/articles/maf-ag-ui-generative-ui-poc
 
 ---
@@ -209,8 +209,8 @@ https://zenn.dev/nomhiro/articles/maf-ag-ui-generative-ui-poc
 以降は、中心の **Run**（Hosted Agent）に絞って掘り下げます。
 
 📖
-https://azure.microsoft.com/en-us/blog/frontier-models-and-production-agents-advancing-microsoft-foundry-for-the-agentic-era/
-https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-build-2026/
+https://azure.microsoft.com/en-us/blog/frontier-models-and-production-agents-advancing-microsoft-foundry-for-the-agentic-era/?wt.mc_id=MVP_507439
+https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-build-2026/?wt.mc_id=MVP_507439
 
 ---
 
@@ -241,12 +241,12 @@ https://devblogs.microsoft.com/foundry/whats-new-in-microsoft-foundry-build-2026
 :::
 
 📖
-https://devblogs.microsoft.com/foundry/introducing-the-new-hosted-agents-in-foundry-agent-service-secure-scalable-compute-built-for-agents/
-https://devblogs.microsoft.com/foundry/hosted-agents-build26/
-https://learn.microsoft.com/ja-jp/azure/foundry/agents/quickstarts/quickstart-hosted-agent
-https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents
-https://devblogs.microsoft.com/foundry/from-local-to-production-the-complete-developer-journey-for-building-composing-and-deploying-ai-agents/
-https://learn.microsoft.com/en-us/azure/foundry/concepts/general-availability
+https://devblogs.microsoft.com/foundry/introducing-the-new-hosted-agents-in-foundry-agent-service-secure-scalable-compute-built-for-agents/?wt.mc_id=MVP_507439
+https://devblogs.microsoft.com/foundry/hosted-agents-build26/?wt.mc_id=MVP_507439
+https://learn.microsoft.com/ja-jp/azure/foundry/agents/quickstarts/quickstart-hosted-agent?wt.mc_id=MVP_507439
+https://learn.microsoft.com/ja-jp/azure/foundry/agents/concepts/hosted-agents?wt.mc_id=MVP_507439
+https://devblogs.microsoft.com/foundry/from-local-to-production-the-complete-developer-journey-for-building-composing-and-deploying-ai-agents/?wt.mc_id=MVP_507439
+https://learn.microsoft.com/en-us/azure/foundry/concepts/general-availability?wt.mc_id=MVP_507439
 
 ---
 
@@ -261,10 +261,10 @@ https://learn.microsoft.com/en-us/azure/foundry/concepts/general-availability
 :::
 
 📖
-https://learn.microsoft.com/ja-jp/azure/foundry/agents/quickstarts/quickstart-hosted-agent
-https://learn.microsoft.com/en-us/agent-framework/hosting/foundry-hosted-agent
-https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/deploy-hosted-agent
-https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/manage-hosted-agent
+https://learn.microsoft.com/ja-jp/azure/foundry/agents/quickstarts/quickstart-hosted-agent?wt.mc_id=MVP_507439
+https://learn.microsoft.com/en-us/agent-framework/hosting/foundry-hosted-agent?wt.mc_id=MVP_507439
+https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/deploy-hosted-agent?wt.mc_id=MVP_507439
+https://learn.microsoft.com/ja-jp/azure/foundry/agents/how-to/manage-hosted-agent?wt.mc_id=MVP_507439
 https://zenn.dev/nomhiro/articles/maf-ag-ui-generative-ui-poc
 
 ### 🔧 Step 0: セットアップ

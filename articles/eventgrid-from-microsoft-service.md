@@ -10,7 +10,7 @@ published: true
 
 ## パブリックプレビューの概要
 気が付くのが遅れましたが、こちらの更新情報に上がっていました。
-[Azure更新情報の公式サイト](https://azure.microsoft.com/ja-jp/updates/event-grid-graph-api-public-preview/)
+[Azure更新情報の公式サイト](https://azure.microsoft.com/ja-jp/updates/event-grid-graph-api-public-preview/?wt.mc_id=MVP_507439)
 ![Azure更新情報の公式サイト](/images/eventgrid-from-microsoft-service/2023-12-27-23-15-18.png)
 
 ## 何が嬉しいか

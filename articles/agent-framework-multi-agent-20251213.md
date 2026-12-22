@@ -18,9 +18,9 @@ Durable Task Scheduler と Agent Framework を組み合わせた仕組みにDeep
 - **Microsoft Agent Framework**・・・AIエージェントやマルチエージェントのワークフローを実行するフレームワークです。
 - **Durable Task Scheduler**・・・Azure Functions 上で動作するサーバーレスのDurable Functionsランタイム。処理状態が保持されているため、永続的なワークフロー実行を実装できます。
 
-https://learn.microsoft.com/ja-jp/agent-framework/overview/agent-framework-overview
+https://learn.microsoft.com/ja-jp/agent-framework/overview/agent-framework-overview?wt.mc_id=MVP_507439
 
-https://learn.microsoft.com/ja-jp/azure/azure-functions/durable/durable-task-scheduler/durable-task-scheduler
+https://learn.microsoft.com/ja-jp/azure/azure-functions/durable/durable-task-scheduler/durable-task-scheduler?wt.mc_id=MVP_507439
 
 ## ユースケース
 
@@ -40,8 +40,8 @@ https://learn.microsoft.com/ja-jp/azure/azure-functions/durable/durable-task-sch
 - **vertex AI Gemini を使ったスライド生成の紹介**
 
 **書かないこと**
-- **Agent Framework の概要解説**：[Learn](https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview) を参照ください。
-- **Durable FunctionsやDurable Task Schedulerの概要解説**：[Durable Functions](https://learn.microsoft.com/ja-jp/azure/azure-functions/durable/durable-functions-overview?tabs=in-process%2Cnodejs-v3%2Cv1-model&pivots=csharp)、[Durable Task Scheduler](https://learn.microsoft.com/ja-jp/azure/azure-functions/durable/durable-task-scheduler/durable-task-scheduler) を参照ください。
+- **Agent Framework の概要解説**：[Learn](https://learn.microsoft.com/en-us/agent-framework/overview/agent-framework-overview?wt.mc_id=MVP_507439) を参照ください。
+- **Durable FunctionsやDurable Task Schedulerの概要解説**：[Durable Functions](https://learn.microsoft.com/ja-jp/azure/azure-functions/durable/durable-functions-overview?tabs=in-process%2Cnodejs-v3%2Cv1-model&pivots=csharp&wt.mc_id=MVP_507439)、[Durable Task Scheduler](https://learn.microsoft.com/ja-jp/azure/azure-functions/durable/durable-task-scheduler/durable-task-scheduler?wt.mc_id=MVP_507439) を参照ください。
 
 また、Mirosoft Docsの情報を取得してくれる、Microsoft Doc MCP ツールがあるので、MCPツールをClaudeやVSCodeに設定してAIに聞きましょう！！
 
@@ -1030,9 +1030,9 @@ flowchart TD
 
 # 参考リンク
 
-- [Microsoft Agent Framework Documentation](https://learn.microsoft.com/en-us/agent-framework/)
-- [Microsoft Agent Framework - Durable Agents](https://learn.microsoft.com/agent-framework/user-guide/agents/agent-types/durable-agent/create-durable-agent)
-- [Azure Durable Functions](https://learn.microsoft.com/azure/azure-functions/durable/durable-functions-overview)
-- [Durable Task Scheduler](https://learn.microsoft.com/azure/azure-functions/durable/durable-task-scheduler/durable-task-scheduler)
-- [Group Chat Orchestration](https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/orchestrations/group-chat)
+- [Microsoft Agent Framework Documentation](https://learn.microsoft.com/en-us/agent-framework/?wt.mc_id=MVP_507439)
+- [Microsoft Agent Framework - Durable Agents](https://learn.microsoft.com/agent-framework/user-guide/agents/agent-types/durable-agent/create-durable-agent?wt.mc_id=MVP_507439)
+- [Azure Durable Functions](https://learn.microsoft.com/azure/azure-functions/durable/durable-functions-overview?wt.mc_id=MVP_507439)
+- [Durable Task Scheduler](https://learn.microsoft.com/azure/azure-functions/durable/durable-task-scheduler/durable-task-scheduler?wt.mc_id=MVP_507439)
+- [Group Chat Orchestration](https://learn.microsoft.com/en-us/agent-framework/user-guide/workflows/orchestrations/group-chat?wt.mc_id=MVP_507439)
 - [Vertex AI Gemini](https://cloud.google.com/vertex-ai/generative-ai/docs/image/generate-images)

@@ -800,10 +800,10 @@ az cosmosdb delete -n cosmos-agent-memory-poc -g rg-ai-poc-eastus2 --yes
 
 # 参考リンク
 
-- [Agent Memory Toolkit for Azure Cosmos DB (preview)](https://learn.microsoft.com/azure/cosmos-db/gen-ai/agent-memory-toolkit)
-- [Agent memories in Azure Cosmos DB for NoSQL](https://learn.microsoft.com/azure/cosmos-db/gen-ai/agentic-memories)
+- [Agent Memory Toolkit for Azure Cosmos DB (preview)](https://learn.microsoft.com/azure/cosmos-db/gen-ai/agent-memory-toolkit?wt.mc_id=MVP_507439)
+- [Agent memories in Azure Cosmos DB for NoSQL](https://learn.microsoft.com/azure/cosmos-db/gen-ai/agentic-memories?wt.mc_id=MVP_507439)
 - [AzureCosmosDB/AgentMemoryToolkit (GitHub)](https://github.com/AzureCosmosDB/AgentMemoryToolkit)
 - [azure-cosmos-agent-memory (PyPI)](https://pypi.org/project/azure-cosmos-agent-memory/)
-- [Native Agent Memory for Microsoft Agent Framework, Powered by Azure Cosmos DB](https://devblogs.microsoft.com/cosmosdb/native-agent-memory-for-microsoft-agent-framework-powered-by-azure-cosmos-db/)
-- [Powering Memory in Foundry Agent Service, with Azure Cosmos DB](https://devblogs.microsoft.com/cosmosdb/powering-memory-in-foundry-agent-service-with-azure-cosmos-db/)
-- [Hybrid search in Azure Cosmos DB for NoSQL](https://learn.microsoft.com/azure/cosmos-db/gen-ai/hybrid-search)
+- [Native Agent Memory for Microsoft Agent Framework, Powered by Azure Cosmos DB](https://devblogs.microsoft.com/cosmosdb/native-agent-memory-for-microsoft-agent-framework-powered-by-azure-cosmos-db/?wt.mc_id=MVP_507439)
+- [Powering Memory in Foundry Agent Service, with Azure Cosmos DB](https://devblogs.microsoft.com/cosmosdb/powering-memory-in-foundry-agent-service-with-azure-cosmos-db/?wt.mc_id=MVP_507439)
+- [Hybrid search in Azure Cosmos DB for NoSQL](https://learn.microsoft.com/azure/cosmos-db/gen-ai/hybrid-search?wt.mc_id=MVP_507439)

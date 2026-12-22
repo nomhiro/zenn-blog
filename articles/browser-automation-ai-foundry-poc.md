@@ -17,8 +17,8 @@ Browser Automationの超概要です。
 - LLMを介すので、チャットのマルチターンで会話しながらブラウザ操作の可能。
 
 
-https://devblogs.microsoft.com/a/announcing-the-browser-automation-tool-preview-in-azure-ai-foundry-agent-service/
-https://learn.microsoft.com/ja-jp/azure/ai-foundry/agents/how-to/tools/browser-automation-samples
+https://devblogs.microsoft.com/a/announcing-the-browser-automation-tool-preview-in-azure-ai-foundry-agent-service/?wt.mc_id=MVP_507439
+https://learn.microsoft.com/ja-jp/azure/ai-foundry/agents/how-to/tools/browser-automation-samples?wt.mc_id=MVP_507439
 https://github.com/MicrosoftDocs/azure-ai-docs/blob/main/articles/ai-foundry/agents/how-to/tools/browser-automation-samples.md
 
 今回のブログでは、**日々の会話のメモをもとに、出張申請フォームに情報を入力して申請処理を自動化するエージェントを作成する**。というシナリオを想定して試してみます。

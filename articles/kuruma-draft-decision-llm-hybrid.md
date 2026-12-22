@@ -26,7 +26,7 @@ Decisionモデルの基本（`noul`や`choice`）は、前の記事に書きま�
 ちなみに、今回使ったのは、2026年11月17日に一般提供が発表されたバージョン1.1です！！
 
 https://zenn.dev/nomhiro/articles/microsoft-decision-1-vs-jev-openai
-https://commandline.microsoft.com/microsoft-decision-model-ga/
+https://commandline.microsoft.com/microsoft-decision-model-ga/?wt.mc_id=MVP_507439
 
 ---
 

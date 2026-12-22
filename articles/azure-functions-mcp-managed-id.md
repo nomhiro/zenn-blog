@@ -206,7 +206,7 @@ Azure Functions の ManagedID に対し、追加で Storage Blob Data Contributo
 Microsoft Learn のドキュメントには、Storage Queue Reader と Storage Queue Data Message Processor の2つを付与するように記載されていますが、これだけだと権限不足のエラーになりました。
 そのため、Storage Blob Data Contributor を付与して強めなロール付与をしました。
 :::
-https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-bindings-mcp?pivots=programming-language-python#prerequisites
+https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-bindings-mcp?pivots=programming-language-python&wt.mc_id=MVP_507439#prerequisites
 ![](/images/azure-functions-mcp-managed-id/2025-09-07-20-17-46.png)
 
 # Azure Functions の MCPツール実装
@@ -870,5 +870,5 @@ MCPツールを設計するときのコツは、どのようなユースケー�
 それでは以上です。Azure Functionsは既存のデータベースや既存のAPIを活用してMCPツールを実装するのに非常に便利です。ぜひ試してみてください。
 
 # 参考にしたドキュメント
-https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-bindings-mcp?pivots=programming-language-python
+https://learn.microsoft.com/ja-jp/azure/azure-functions/functions-bindings-mcp?pivots=programming-language-python&wt.mc_id=MVP_507439
 

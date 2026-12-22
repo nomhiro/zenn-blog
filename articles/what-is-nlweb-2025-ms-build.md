@@ -9,7 +9,7 @@ published: true
 
 # はじめに
 
-https://news.microsoft.com/source/features/company-news/introducing-nlweb-bringing-conversational-interfaces-directly-to-the-web/?msockid=2ded0802190e6e23183c1d4318536fb4
+https://news.microsoft.com/source/features/company-news/introducing-nlweb-bringing-conversational-interfaces-directly-to-the-web/?msockid=2ded0802190e6e23183c1d4318536fb4&wt.mc_id=MVP_507439
 
 2025年の Microsoft Build で「NLWeb」（Natural Language Web）が発表されました。
 ウェブサイトを対話型のAIアプリにするための「NLWeb」について紹介します。

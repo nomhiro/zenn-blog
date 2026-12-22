@@ -10,7 +10,7 @@ published: true
 
 2026年10月28日に、Microsoftが「**Microsoft Copilot Harness**」を発表しました。GitHubのチームが作り、GitHub CopilotやCopilot Studioの裏側で動いているエージェントの実行基盤です。これがMicrosoft Foundryでも使えるようになりました（パブリックプレビュー）。
 
-https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/
+https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/?wt.mc_id=MVP_507439
 
 この記事は、実際にいろいろ試す前に、情報を整理しておきたくてまとめたものです。
 
@@ -33,8 +33,8 @@ https://zenn.dev/nomhiro/articles/microsoft-copilot-harness-foundry-try
 
 ## 参考情報
 
-https://blogs.microsoft.com/blog/2026/10/28/introducing-the-microsoft-copilot-harness-unlocking-the-potential-of-truly-multi-model-agentic-work/
-https://learn.microsoft.com/azure/foundry/agents/how-to/use-tools-skills-copilot-harness
+https://blogs.microsoft.com/blog/2026/10/28/introducing-the-microsoft-copilot-harness-unlocking-the-potential-of-truly-multi-model-agentic-work/?wt.mc_id=MVP_507439
+https://learn.microsoft.com/azure/foundry/agents/how-to/use-tools-skills-copilot-harness?wt.mc_id=MVP_507439
 https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/cli/prompt-agents/microsoft-copilot-harness
 
 ---
@@ -87,7 +87,7 @@ Copilot Studioのチームが、同じタスクを「標準のハーネス」と
 | ツールの呼び出しが失敗したあとも解決を試み続けた割合 | 7% 未満 | 84〜91% |
 | 入力処理の実質コスト | 基準 | 15〜21% 減（モデルの呼び出しは約2倍に増えたが、キャッシュが効いた） |
 
-https://www.microsoft.com/en-us/copilot/blog/copilot-studio/the-github-copilot-harness-in-copilot-studio-is-now-the-microsoft-copilot-harness/
+https://www.microsoft.com/en-us/copilot/blog/copilot-studio/the-github-copilot-harness-in-copilot-studio-is-now-the-microsoft-copilot-harness/?wt.mc_id=MVP_507439
 
 ---
 
@@ -109,7 +109,7 @@ Microsoft Copilot Harnessは、もともとGitHubのエンジニアリングチ�
 - ランタイムをRustで書き直して、セッションの立ち上げと最初のトークンが返るまでの時間を短くした
 - SDKがGitHubで公開されている（github.com/github/copilot-sdk）
 
-https://blogs.microsoft.com/blog/2026/10/28/introducing-the-microsoft-copilot-harness-unlocking-the-potential-of-truly-multi-model-agentic-work/
+https://blogs.microsoft.com/blog/2026/10/28/introducing-the-microsoft-copilot-harness-unlocking-the-potential-of-truly-multi-model-agentic-work/?wt.mc_id=MVP_507439
 
 ## 製品ごとの関係
 
@@ -127,12 +127,12 @@ https://blogs.microsoft.com/blog/2026/10/28/introducing-the-microsoft-copilot-ha
 
 Microsoft 365 Copilotでは、Copilot Codeがこのハーネスで動いています。自然言語で、トラッカーやダッシュボード、小さなアプリを作れる機能です。Microsoft 365 Copilotのライセンスと従量課金が有効なユーザー向けで、2026年10月下旬からFrontierプログラムで順に使えるようになります。
 
-https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/
+https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/?wt.mc_id=MVP_507439
 https://mc.merill.net/message/MC1519871
 
 また、Microsoft 365 Copilotのライセンスがあれば、ハーネスで動くエージェントをCopilot Studioで作って、Teamsなどに公開できます。
 
-https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing
+https://learn.microsoft.com/microsoft-copilot-studio/billing-licensing?wt.mc_id=MVP_507439
 
 ---
 
@@ -185,7 +185,7 @@ harness:
 | Web | `web` | URLを指定して中身を取ってくる |
 | サブエージェント | `subagents` | 作業の一部を別のエージェントに任せる |
 
-https://learn.microsoft.com/azure/foundry/agents/how-to/use-tools-skills-copilot-harness
+https://learn.microsoft.com/azure/foundry/agents/how-to/use-tools-skills-copilot-harness?wt.mc_id=MVP_507439
 
 このほかに、スキル、Functionツール、FoundryのWeb検索、MCPツールなどを足せます。
 
@@ -205,7 +205,7 @@ https://learn.microsoft.com/azure/foundry/agents/how-to/use-tools-skills-copilot
 
 ちなみに、サンドボックスの単価はFoundryのホステッドエージェントと同じです。ホステッドエージェントはAzure Container Apps Sandboxesの上で動いているので、ハーネスのサンドボックスも同じ基盤なのかもしれません（公式の記載は見つけられませんでした）。
 
-https://techcommunity.microsoft.com/blog/appsonazureblog/azure-container-apps-sandboxes-now-generally-available/4559125
+https://techcommunity.microsoft.com/blog/appsonazureblog/azure-container-apps-sandboxes-now-generally-available/4559125?wt.mc_id=MVP_507439
 
 ---
 
@@ -250,7 +250,7 @@ https://zenn.dev/nomhiro/articles/microsoft-copilot-harness-foundry-try
 | 会話が必須 | ハーネス付きのエージェントは、毎回conversationを指定して呼ぶ。`previous_response_id`は使えない |
 | Functionツール | `strict: true`は非対応 |
 
-https://learn.microsoft.com/azure/foundry/agents/concepts/limits-quotas-regions#microsoft-copilot-harness-preview
+https://learn.microsoft.com/azure/foundry/agents/concepts/limits-quotas-regions?wt.mc_id=MVP_507439#microsoft-copilot-harness-preview
 
 ---
 
@@ -330,15 +330,15 @@ MicrosoftとGitHubの中だけでも、このハーネスを使う方法はい�
 
 Copilot SDKをFoundryのホステッドエージェントに載せると、同じハーネスのまま、CPUやメモリ、モデルを自分で決められます。Copilot Harnessのサンドボックスやモデルの制約に当たったときは、ここが移り先になりそうです。
 
-https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview
+https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview?wt.mc_id=MVP_507439
 https://github.blog/changelog/2026-06-02-copilot-sdk-is-now-generally-available/
 https://github.blog/changelog/2026-10-28-github-copilot-sdk-is-becoming-microsoft-copilot-sdk/
-https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents
+https://learn.microsoft.com/azure/foundry/agents/concepts/hosted-agents?wt.mc_id=MVP_507439
 
 :::message
 Microsoft Agent Frameworkにも`HarnessAgent`という名前の部品がありますが、これはAgent Frameworkの部品を組み合わせた別物です。名前が同じなので、混同しないように気をつけてください。
 
-https://learn.microsoft.com/agent-framework/concepts/harness
+https://learn.microsoft.com/agent-framework/concepts/harness?wt.mc_id=MVP_507439
 :::
 
 ## 比べてみて分かったこと
@@ -405,12 +405,12 @@ Microsoft Copilot Harnessについて、製品ごとの関係とFoundryで変わ
 
 # 参考リンク
 
-https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/
-https://blogs.microsoft.com/blog/2026/10/28/introducing-the-microsoft-copilot-harness-unlocking-the-potential-of-truly-multi-model-agentic-work/
-https://www.microsoft.com/en-us/copilot/blog/copilot-studio/the-github-copilot-harness-in-copilot-studio-is-now-the-microsoft-copilot-harness/
-https://learn.microsoft.com/azure/foundry/agents/how-to/use-tools-skills-copilot-harness
-https://learn.microsoft.com/azure/foundry/agents/quickstarts/create-web-research-agent
-https://learn.microsoft.com/azure/foundry/agents/concepts/limits-quotas-regions#microsoft-copilot-harness-preview
-https://learn.microsoft.com/azure/foundry/agents/concepts/prompt-agents
-https://learn.microsoft.com/microsoft-copilot-studio/agents-overview
+https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/?wt.mc_id=MVP_507439
+https://blogs.microsoft.com/blog/2026/10/28/introducing-the-microsoft-copilot-harness-unlocking-the-potential-of-truly-multi-model-agentic-work/?wt.mc_id=MVP_507439
+https://www.microsoft.com/en-us/copilot/blog/copilot-studio/the-github-copilot-harness-in-copilot-studio-is-now-the-microsoft-copilot-harness/?wt.mc_id=MVP_507439
+https://learn.microsoft.com/azure/foundry/agents/how-to/use-tools-skills-copilot-harness?wt.mc_id=MVP_507439
+https://learn.microsoft.com/azure/foundry/agents/quickstarts/create-web-research-agent?wt.mc_id=MVP_507439
+https://learn.microsoft.com/azure/foundry/agents/concepts/limits-quotas-regions?wt.mc_id=MVP_507439#microsoft-copilot-harness-preview
+https://learn.microsoft.com/azure/foundry/agents/concepts/prompt-agents?wt.mc_id=MVP_507439
+https://learn.microsoft.com/microsoft-copilot-studio/agents-overview?wt.mc_id=MVP_507439
 https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/cli/prompt-agents/microsoft-copilot-harness

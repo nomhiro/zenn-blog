@@ -17,17 +17,17 @@ Webアプリケーションの利用者が増え、かつ利用時間によっ�
 
 ### 垂直方向のスケーリング
 AppServiceでは、垂直方向のスケーリングをすることはできません。AppServiceに設定したサイズで稼働することになります。
-https://learn.microsoft.com/ja-jp/azure/app-service/manage-scale-up
+https://learn.microsoft.com/ja-jp/azure/app-service/manage-scale-up?wt.mc_id=MVP_507439
 
 ### 水平方向のスケーリング
 
 水平方向のスケーリングには、手動設定と自動設定(Preview)とルールベースのスケーリングの3種類があります。
 - 自動設定(Preview)の公式ページはこちら
 
-https://learn.microsoft.com/ja-jp/azure/app-service/manage-automatic-scaling?tabs=azure-portal
+https://learn.microsoft.com/ja-jp/azure/app-service/manage-automatic-scaling?tabs=azure-portal&wt.mc_id=MVP_507439
 - ルールベースのスケーリングの公式ページはこちら
 
-https://learn.microsoft.com/ja-jp/azure/azure-monitor/autoscale/autoscale-get-started?toc=%2Fazure%2Fapp-service%2Ftoc.json
+https://learn.microsoft.com/ja-jp/azure/azure-monitor/autoscale/autoscale-get-started?toc=%2Fazure%2Fapp-service%2Ftoc.json&wt.mc_id=MVP_507439
 
 今回はルールベースのスケーリングを設定します。
 

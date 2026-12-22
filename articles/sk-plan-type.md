@@ -9,10 +9,10 @@ published: true
 # はじめに
 SemanticKernelをまだまだ使いこなせてませんが、AOAIのドーナツ本を読む中で、Plannerの種類がいくつかあることを知りました。そのため、Plannerの種類を整理してみます。
 ここではPythonで使えるPlannerを試します。
-C#版ではいくつかPlannerに変更があったようなので、そちらについては別途調査します。[Migrating from the Sequential and Stepwise planners to the new Handlebars and Stepwise planner](https://devblogs.microsoft.com/semantic-kernel/migrating-from-the-sequential-and-stepwise-planners-to-the-new-handlebars-and-stepwise-planner/)
+C#版ではいくつかPlannerに変更があったようなので、そちらについては別途調査します。[Migrating from the Sequential and Stepwise planners to the new Handlebars and Stepwise planner](https://devblogs.microsoft.com/semantic-kernel/migrating-from-the-sequential-and-stepwise-planners-to-the-new-handlebars-and-stepwise-planner/?wt.mc_id=MVP_507439)
 
 ## そもそもSemanticKernelとは
-SemanticKernelは、CopilotStackのAIオーケストレーション層に位置する、開発フレームワークです。[What is Semantic Kernel?](https://learn.microsoft.com/en-us/semantic-kernel/overview/)
+SemanticKernelは、CopilotStackのAIオーケストレーション層に位置する、開発フレームワークです。[What is Semantic Kernel?](https://learn.microsoft.com/en-us/semantic-kernel/overview/?wt.mc_id=MVP_507439)
 SemanticKernelには主に以下の機能があります。
 - 複数のLLMを一緒に利用できる。
 - 個々の機能をプラグイン化して、プラグインを使って目標を達成する実行計画を立てられる。
@@ -224,7 +224,7 @@ plugin, fun = generated_plan["plan"]["function"].split(".")
 
 ## 3.SequentialPlanner
 SequentialPlannerは、一連のステップを実行し、ステップ間で出力と入力を受け渡すことができるプランナーです。
-BasicPlannerと似てますが、XMLベースなので作成したプランを保存して再利用することができることが利点だと思います。[公式ページ](https://learn.microsoft.com/ja-jp/semantic-kernel/agents/planners/?tabs=python#using-predefined-plans)にもそのような記載がありますね。
+BasicPlannerと似てますが、XMLベースなので作成したプランを保存して再利用することができることが利点だと思います。[公式ページ](https://learn.microsoft.com/ja-jp/semantic-kernel/agents/planners/?tabs=python&wt.mc_id=MVP_507439#using-predefined-plans)にもそのような記載がありますね。
 また、作成されたプランを変更することもできるようです。
 :::message
 - アプリケーションで活用しようとした場合、頻繁に実行される決まったプランを保存しておいて再利用することができるので、再利用性が高いという利点があります。
@@ -232,7 +232,7 @@ BasicPlannerと似てますが、XMLベースなので作成したプランを�
 :::
 :::message alert
 2023年Igniteあたりの時期に、C#のSemanticKernelではSequentialPlannerからHandlebarsPlannerに移行したようです。SemanticKernelはC#がメインで開発されていますが、いずれPythonでもHandlebarsPlannerに移行するのかもしれません。
-[Migrating from the Sequential and Stepwise planners to the new Handlebars and Stepwise planner](https://devblogs.microsoft.com/semantic-kernel/migrating-from-the-sequential-and-stepwise-planners-to-the-new-handlebars-and-stepwise-planner/)
+[Migrating from the Sequential and Stepwise planners to the new Handlebars and Stepwise planner](https://devblogs.microsoft.com/semantic-kernel/migrating-from-the-sequential-and-stepwise-planners-to-the-new-handlebars-and-stepwise-planner/?wt.mc_id=MVP_507439)
 :::
 
 実際に試してみます。

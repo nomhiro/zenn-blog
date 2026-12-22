@@ -83,6 +83,7 @@ user_invocable: true
 - 送り仮名の揺れ
 - 括弧の対応（開き括弧に閉じ括弧があるか）
 - マークダウン記法の崩れ（閉じていないコードブロック、壊れたリンクなど）
+- Microsoft 系リンク（learn.microsoft.com、techcommunity.microsoft.com、azure.microsoft.com、devblogs.microsoft.com、support.microsoft.com、www.microsoft.com など）に `wt.mc_id=MVP_507439` が付いているか。無いものは修正案を出す（`?` が無ければ `?wt.mc_id=MVP_507439`、あれば `&wt.mc_id=MVP_507439`、`#` アンカーの前に付ける）。コードブロック内のURL、ポータル、APIエンドポイントは対象外。詳細はリポジトリ直下の `AGENTS.md`
 - 全角半角の混在（英数字は半角、日本語は全角が基本）
 - 句読点の統一（「、」「。」で統一）
 

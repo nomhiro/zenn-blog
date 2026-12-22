@@ -239,7 +239,7 @@ https://nvidia.github.io/local-ai-inference-recipes/hardware/rtx-spark/index.htm
 | 声での返答 | Windows標準の音声合成 | なし | 追加のモデルは不要 |
 | 手順書の改訂案 | クラウドの上位モデル | なし | 承認したメモだけ送る |
 
-https://devblogs.microsoft.com/foundry/accelerate-edge-ai-development-with-foundry-local/
+https://devblogs.microsoft.com/foundry/accelerate-edge-ai-development-with-foundry-local/?wt.mc_id=MVP_507439
 
 Foundry Local 1.2.0では、SDKからライブの文字起こしが使えるようになりました。聞き役の「一日中、その場で文字にする」にちょうど合いそうです。
 
@@ -369,7 +369,7 @@ LOCAL_LLM_MODEL=phi-4-mini
 
 Foundry LocalのSDKは、アプリの中でOpenAI互換のRESTエンドポイントを起動できるそうです。ただ、実行プロバイダーの表では、NVIDIA CUDAはWindowsとLinuxが対象です。Arm64のWindowsでCUDAが使えるかは、資料からは確認できませんでした。もし使えなければ、レビューで使われていたネイティブArm64版のllama.cppに切り替える手があります。どちらもOpenAI互換なので、アプリ側は同じ呼び方のままで済みます。
 
-https://learn.microsoft.com/ja-jp/azure/foundry-local/concepts/foundry-local-architecture
+https://learn.microsoft.com/ja-jp/azure/foundry-local/concepts/foundry-local-architecture?wt.mc_id=MVP_507439
 
 ---
 

@@ -49,7 +49,7 @@ sequenceDiagram
 ---
 # Azure AI Agent サービスを使ったMCPサーバ作成
 2025/3/21に、Microsoft DevBlogにて、Azure AI Agent サービスを使ったMCPサーバの作成方法が公開されました。
-https://devblogs.microsoft.com/foundry/integrating-azure-ai-agents-mcp/
+https://devblogs.microsoft.com/foundry/integrating-azure-ai-agents-mcp/?wt.mc_id=MVP_507439
 
 以下のようなことができるようになる。と書かれています。
 - Bing Search でのグラウンディングを使用したリアルタイムの Web データ
@@ -402,7 +402,7 @@ npm run dev
 
 Azure AI Foundry の Agent Service を MCPサーバから呼び出せることが実際に確認できました。
 さらに、どうやら Copilot Studio でも MCP が使えるようになっていますね。MCPサーバと連携してツール呼び出しができるようになるという内容です。
-https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/introducing-model-context-protocol-mcp-in-copilot-studio-simplified-integration-with-ai-apps-and-agents/?msockid=2ded0802190e6e23183c1d4318536fb4
+https://www.microsoft.com/en-us/microsoft-copilot/blog/copilot-studio/introducing-model-context-protocol-mcp-in-copilot-studio-simplified-integration-with-ai-apps-and-agents/?msockid=2ded0802190e6e23183c1d4318536fb4&wt.mc_id=MVP_507439
 
 Vercel AI SDK のおかげで、LLMアプリ側の実装は非常に簡単でした。LLMアプリはユーザ体験が重要なため、私はNext.jsなどをよく使います。Vercel AI SDK で Next.jsで完結して実装できるので開発体験がとても良かったです。
 

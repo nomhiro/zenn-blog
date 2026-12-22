@@ -17,11 +17,11 @@ PoCのような形でAzure利用を開始し、サービスを手動で払い出
 5. 修正したBicepコードをもとに新しいリソースを複製
 
 # 環境構築
-Bicepを利用するには以下の環境が必要です。今回はVSCodeを利用します。[公式ページはこちら](https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/bicep/install)
+Bicepを利用するには以下の環境が必要です。今回はVSCodeを利用します。[公式ページはこちら](https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/bicep/install?wt.mc_id=MVP_507439)
 - VSCodeの拡張機能「Bicep」をインストール
     ![VSCodeの拡張機能「Bicep」](/images/decompile-to-bicep-from-armfile/2024-02-04-18-59-25.png)
 - Azure CLIをインストール
-    [AzureCLIインストール](https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/bicep/install#azure-cli)
+    [AzureCLIインストール](https://learn.microsoft.com/ja-jp/azure/azure-resource-manager/bicep/install?wt.mc_id=MVP_507439#azure-cli)
   - Azure CLIをインストールしたら、以下のコマンドでBicepをインストールします。
     ```bash
     az bicep install
