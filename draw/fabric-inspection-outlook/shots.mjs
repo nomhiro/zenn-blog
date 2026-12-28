@@ -1,0 +1,20 @@
+// アプリの手元表示から、記事に載せる画面を撮る
+import { chromium } from 'playwright-core';
+const [out, sheet] = process.argv.slice(2);
+const b = await chromium.launch({ channel: 'msedge', headless: true });
+const p = await b.newPage({ viewport: { width: 1240, height: 760 }, deviceScaleFactor: 1.5 });
+const url = 'http://127.0.0.1:8792/preview/index.html', shot = (n, o = {}) => p.screenshot({ path: `${out}/${n}.png`, ...o });
+const open = async () => { await p.goto(url); await p.getByRole('button', { name: 'ダンプ' }).waitFor(); await p.evaluate(() => document.fonts.ready); };
+const show = async () => { await p.getByRole('button', { name: 'お客さんに見せる' }).click(); await p.waitForTimeout(2600); };
+await open();
+await p.getByRole('button', { name: '記録簿の PDF' }).click(); await p.locator('.loaded').waitFor(); await p.waitForTimeout(600);
+await p.setViewportSize({ width: 1400, height: 760 }); await p.evaluate(() => scrollTo(0, 0)); await shot('app-loaded', { fullPage: true }); await p.setViewportSize({ width: 1240, height: 760 });
+await show(); await shot('app-show-dump', { fullPage: true });
+await open();
+await p.getByRole('button', { name: '乗用車' }).click(); await p.locator('.spots button').first().click();
+await p.getByRole('button', { name: '0.5mm以下' }).click(); await p.getByRole('button', { name: '不合格' }).click(); await show(); await shot('app-show-car', { fullPage: true });
+await open(); await p.getByRole('button', { name: '数字の根拠' }).click(); await p.waitForTimeout(500);
+const h = await p.locator('.proof section').first().evaluate((e) => Math.ceil(e.getBoundingClientRect().bottom + 24)); await shot('app-proof', { clip: { x: 0, y: 0, width: 1240, height: h }, fullPage: true });
+const q = await b.newPage({ viewport: { width: 760, height: 780 }, deviceScaleFactor: 1.5 });
+await q.goto(sheet); await q.addStyleTag({ content: 'body{padding:28px!important}' }); await q.evaluate(() => document.fonts.ready); await q.screenshot({ path: `${out}/sheet.png`, fullPage: true });
+await b.close(); console.log('ok');

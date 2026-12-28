@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; background: #fff; }
+  svg { display: block; margin: 0 0 40px 0; background: #fff; }
+  text { font-family: 'Klee One', 'BIZ UDPGothic', sans-serif; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/roughjs@4.6.6/bundled/rough.js"></script>
+</head>
+<body>
+<script>
+const C = {
+  ink: '#1d2b4f', gray: '#5f6b7a', line: '#33415c',
+  green: '#2e7d5b', greenBg: '#e3f3ea',
+  violet: '#6b4fa0', violetBg: '#ece6f6',
+  red: '#b3324b', redBg: '#fbe6ea',
+  amber: '#a8651a', amberBg: '#fbeedb',
+  sign: '#d99a00', signBg: '#fff1bf',
+  blueBg: '#e4ecf7', paper: '#f6f4ee', white: '#ffffff',
+};
+const NS = 'http://www.w3.org/2000/svg';
+let svg, rc, seed = 1;
+
+function fig(id, w, h, draw) {
+  svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('id', id);
+  svg.setAttribute('width', w);
+  svg.setAttribute('height', h);
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+  document.body.appendChild(svg);
+  rc = rough.svg(svg);
+  seed = id.length * 7 + 3;
+  const bg = document.createElementNS(NS, 'rect');
+  bg.setAttribute('width', w); bg.setAttribute('height', h); bg.setAttribute('fill', '#fff');
+  svg.appendChild(bg);
+  draw();
+}
+const opt = (o = {}) => ({ roughness: 1.3, bowing: 1.2, strokeWidth: 2.4, stroke: C.line, seed: seed++, ...o });
+function box(x, y, w, h, o = {}) {
+  const fill = o.fill ?? C.white;
+  svg.appendChild(rc.rectangle(x, y, w, h, opt({ fill, fillStyle: 'solid', stroke: o.stroke ?? C.line, strokeWidth: o.strokeWidth ?? 2.4, strokeLineDash: o.dash })));
+}
+function oval(cx, cy, w, h, o = {}) {
+  svg.appendChild(rc.ellipse(cx, cy, w, h, opt({ fill: o.fill ?? C.white, fillStyle: 'solid', stroke: o.stroke ?? C.line })));
+}
+function line(x1, y1, x2, y2, o = {}) {
+  svg.appendChild(rc.line(x1, y1, x2, y2, opt({ stroke: o.stroke ?? C.line, strokeWidth: o.strokeWidth ?? 2.4, strokeLineDash: o.dash })));
+}
+function arrow(x1, y1, x2, y2, o = {}) {
+  line(x1, y1, x2, y2, o);
+  const a = Math.atan2(y2 - y1, x2 - x1), s = o.head ?? 16;
+  line(x2, y2, x2 - s * Math.cos(a - 0.45), y2 - s * Math.sin(a - 0.45), o);
+  line(x2, y2, x2 - s * Math.cos(a + 0.45), y2 - s * Math.sin(a + 0.45), o);
+}
+function curve(points, o = {}) {
+  svg.appendChild(rc.curve(points, opt({ stroke: o.stroke ?? C.line, strokeWidth: o.strokeWidth ?? 2.4 })));
+  if (o.arrow !== false) {
+    const [x1, y1] = points[points.length - 2], [x2, y2] = points[points.length - 1];
+    const a = Math.atan2(y2 - y1, x2 - x1), s = 16;
+    line(x2, y2, x2 - s * Math.cos(a - 0.45), y2 - s * Math.sin(a - 0.45), o);
+    line(x2, y2, x2 - s * Math.cos(a + 0.45), y2 - s * Math.sin(a + 0.45), o);
+  }
+}
+function text(x, y, str, o = {}) {
+  const t = document.createElementNS(NS, 'text');
+  const size = o.size ?? 28;
+  t.setAttribute('x', x); t.setAttribute('y', y);
+  t.setAttribute('font-size', size);
+  t.setAttribute('font-weight', o.bold ? 600 : 400);
+  t.setAttribute('fill', o.fill ?? C.ink);
+  t.setAttribute('text-anchor', o.anchor ?? 'start');
+  const lines = String(str).split('\n');
+  lines.forEach((l, i) => {
+    const s = document.createElementNS(NS, 'tspan');
+    s.setAttribute('x', x);
+    s.setAttribute('dy', i === 0 ? 0 : size * (o.leading ?? 1.45));
+    s.textContent = l;
+    t.appendChild(s);
+  });
+  svg.appendChild(t);
+}
+/** 枠と、その中の見出し・本文 */
+function card(x, y, w, h, title, body, o = {}) {
+  box(x, y, w, h, o);
+  if (o.bar) { const b = document.createElementNS(NS, 'rect'); b.setAttribute('x', x + 3); b.setAttribute('y', y + 3); b.setAttribute('width', 9); b.setAttribute('height', h - 6); b.setAttribute('fill', o.bar); svg.appendChild(b); }
+  const pad = o.bar ? 30 : 22;
+  text(x + pad, y + 42, title, { size: o.titleSize ?? 28, bold: true, fill: o.titleFill ?? C.ink });
+  if (body) text(x + pad, y + 42 + (o.gap ?? 42), body, { size: o.bodySize ?? 24, fill: o.bodyFill ?? C.gray });
+}
+function tag(x, y, label, color, bg, w) {
+  const width = w ?? label.length * 26 + 28;
+  box(x, y, width, 44, { fill: bg, stroke: color, strokeWidth: 2 });
+  text(x + width / 2, y + 31, label, { size: 24, bold: true, fill: color, anchor: 'middle' });
+  return width;
+}
+
+// ---------------------------------------------------------------- 1. 会議をまたぐ循環
+const G = { green: '#00563b', greenBg: '#e8eeeb', red: '#c81e2c', amber: '#f0a30a', none: '#c2ccc8' };
+/** 荷台つきトラックの小さな絵 */
+function truck(x, y, color, s = 1) {
+  const o = { fill: color, fillStyle: 'solid', stroke: C.line, strokeWidth: 1.6, roughness: 0.8 };
+  svg.appendChild(rc.rectangle(x, y + 12 * s, 22 * s, 26 * s, opt(o)));
+  svg.appendChild(rc.rectangle(x + 24 * s, y, 56 * s, 38 * s, opt(o)));
+  for (const cx of [12, 50, 68]) svg.appendChild(rc.circle(x + cx * s, y + 42 * s, 15 * s, opt({ ...o, fill: C.ink })));
+}
+
+// ---------------------------------------------------------------- 0. どういうデータがあるから成り立つか
+fig('fig-data', 1200, 760, () => {
+  text(600, 54, 'こういう記録があるから、「来年どうなる？」に答えられる', { size: 34, bold: true, anchor: 'middle' });
+  const cols = [['車の番号', 150], ['車体', 130], ['検査した日', 190], ['箇所', 220], ['結果', 330]];
+  const row = (y, vals, fill, stroke) => { let x = 90; vals.forEach((v, i) => { box(x, y, cols[i][1], 56, i === 0 ? { fill: C.blueBg } : i === 4 ? { fill, stroke } : {}); text(x + cols[i][1] / 2, y + 37, v, { size: 25, anchor: 'middle', bold: i === 0 || i === 4 }); x += cols[i][1]; }); };
+  let x = 90; for (const [n, w] of cols) { text(x + w / 2, 118, n, { size: 23, fill: C.gray, anchor: 'middle' }); x += w; }
+  row(134, ['012', 'ダンプ', '2025年3月', 'ボールジョイント', 'まだ使えるけど注意'], C.signBg, C.sign);
+  row(258, ['012', 'ダンプ', '2026年3月', 'ボールジョイント', '車検に通らない状態'], C.redBg, G.red);
+  arrow(165, 194, 165, 250, { strokeWidth: 3 }); text(190, 232, '同じ車だと分かるので、翌年の検査とつながる', { size: 24, bold: true });
+  arrow(600, 326, 600, 392, { strokeWidth: 3 }); text(628, 367, '検査 約2,500万件ぶんで、同じ組を集めて数える', { size: 24, bold: true });
+  box(90, 408, 1020, 300, { fill: '#f4f8f6', stroke: G.green });
+  text(120, 456, 'ボールジョイントに注意がついたダンプ 100台の、約1年後', { size: 28, bold: true });
+  for (let i = 0; i < 100; i++) truck(122 + (i % 25) * 39, 482 + Math.floor(i / 25) * 32, i < 21 ? G.red : i < 76 ? G.amber : G.none, 0.42);
+  tag(122, 636, '21台', G.red, C.redBg, 100); text(236, 667, '車検に通らない状態', { size: 24 });
+  tag(500, 636, '55台', C.amber, C.signBg, 100); text(614, 667, '注意のまま', { size: 24 });
+  tag(800, 636, '24台', C.gray, '#eef1f0', 100); text(914, 667, '注意が消えた', { size: 24 });
+});
+
+// ---------------------------------------------------------------- 1. 全体の構成
+fig('fig-arch', 1200, 800, () => {
+  text(600, 56, '取り込みからアプリまで、Fabric の中で動かす', { size: 36, bold: true, anchor: 'middle' });
+  card(30, 150, 260, 330, '公開データ', 'オランダの車検記録\n\n検査\n不具合の指摘\n車両\nコード表', { fill: C.paper, bodySize: 23, gap: 40 });
+  box(350, 95, 820, 480, { fill: '#f4f8f6', stroke: G.green, strokeWidth: 3 });
+  text(376, 138, 'Microsoft Fabric', { size: 28, bold: true, fill: G.green });
+  card(385, 165, 330, 170, 'Python ノートブック', '毎日 18:00 に自動で動く\n新しい検査だけを足して\n集計し直す', { fill: C.signBg, stroke: C.sign, bodySize: 23, gap: 38 });
+  card(805, 165, 330, 170, 'レイクハウス', '検査の記録\n1年後の集計\n予告と答え合わせ', { fill: C.blueBg, bodySize: 23, gap: 38 });
+  card(805, 420, 330, 130, 'SQL 分析エンドポイント', '集計の表をそのまま\nSQL で読める', { fill: C.blueBg, titleSize: 25, bodySize: 23, gap: 38 });
+  card(385, 420, 330, 130, 'Fabric アプリ', 'React の画面\nサインインも Fabric 任せ', { fill: C.greenBg, stroke: G.green, bodySize: 23, gap: 38 });
+  arrow(292, 250, 380, 250); arrow(718, 250, 798, 250); arrow(970, 338, 970, 412); arrow(800, 485, 722, 485);
+  card(385, 650, 330, 115, '受付の人とお客さん', '同じ画面を見て話す', { fill: C.white, bodySize: 23, gap: 38 });
+  arrow(550, 553, 550, 642);
+  card(30, 595, 270, 170, '点検記録', 'CSV・PDF\nブラウザの中だけで\n読む', { fill: C.white, bodySize: 23, gap: 38, dash: [10, 8] });
+  curve([[302, 660], [340, 640], [352, 560], [378, 510]]);
+});
+
+// ---------------------------------------------------------------- 2. 注意と約1年後をつなぐ
+fig('fig-pair', 1200, 550, () => {
+  text(600, 56, '同じ車の「注意」と「次の検査」をつなぐ', { size: 36, bold: true, anchor: 'middle' });
+  card(40, 110, 360, 190, 'ある年の検査', 'ボールジョイントに\n注意がついた', { fill: C.signBg, stroke: C.sign, bodySize: 26 });
+  truck(300, 225, G.amber);
+  arrow(410, 205, 640, 205, { strokeWidth: 3 });
+  text(525, 180, '9〜15か月後', { size: 25, bold: true, anchor: 'middle' });
+  card(655, 110, 505, 190, '次の検査で、どうなっていたか', '車検に通らない状態\n注意のまま\n注意が消えた', { fill: C.white, bodySize: 26 });
+  line(60, 420, 1140, 420, { strokeWidth: 3 });
+  for (const [x, t] of [[60, '注意がついた日'], [330, '90日'], [600, '9か月（270日）'], [960, '15か月（456日）']]) { line(x, 405, x, 435, { strokeWidth: 3 }); text(x, 392, t, { size: 23, anchor: x === 60 ? 'start' : 'middle' }); }
+  box(62, 446, 266, 70, { fill: '#eef1f0', stroke: C.gray }); text(195, 490, '同じ回の再検査とみなす', { size: 22, anchor: 'middle' });
+  box(602, 446, 356, 70, { fill: C.signBg, stroke: C.sign }); text(780, 490, 'ここに次の検査があれば、組にする', { size: 22, bold: true, anchor: 'middle' });
+});
+
+// ---------------------------------------------------------------- 3. 車体による違い
+fig('fig-bodies', 1200, 720, () => {
+  text(600, 52, 'ボールジョイントに注意がついた車の、約1年後', { size: 34, bold: true, anchor: 'middle' });
+  text(600, 92, '100台のうち、車検に通らない状態だった台数', { size: 25, fill: C.gray, anchor: 'middle' });
+  const rows = [['ミキサー車', 22], ['アームロール車', 21], ['ダンプ', 21], ['ごみ収集車', 19], ['タンク車', 17], ['クレーン車', 17], ['トラクター', 15], ['冷蔵・冷凍車', 14], ['平ボディ', 10], ['箱型', 10], ['消防車', 5]];
+  const x0 = 290, k = 36, y0 = 140, step = 49;
+  rows.forEach(([n, v], i) => {
+    const y = y0 + i * step;
+    text(x0 - 18, y + 28, n, { size: 26, anchor: 'end' });
+    svg.appendChild(rc.rectangle(x0, y, v * k, 34, opt({ fill: G.green, fillStyle: 'hachure', hachureGap: 6, fillWeight: 2.2, stroke: G.green })));
+    text(x0 + v * k + 14, y + 29, v + '台', { size: 27, bold: true });
+  });
+  const ax = x0 + 14 * k; line(ax, 118, ax, y0 + rows.length * step - 6, { dash: [9, 8], stroke: G.red });
+  text(ax + 12, y0 + rows.length * step + 16, 'トラック・架装車全体では14台', { size: 24, fill: G.red });
+});
+
+// ---------------------------------------------------------------- 4. 自社でためるなら
+fig('fig-own', 1200, 700, () => {
+  text(600, 56, '自社で残すなら、この1行から', { size: 36, bold: true, anchor: 'middle' });
+  text(40, 118, '点検のたびに、1か所につき1行', { size: 27, bold: true });
+  const cols = [['車の番号と種類', '012\nダンプ', 220], ['点検日', '2026-12-25', 180], ['箇所', 'タイヤの溝', 190], ['測定値', '2.4mm', 150], ['判定', '注意', 130], ['したこと', '様子見', 150]];
+  let x = 40;
+  for (const [h, v, w] of cols) {
+    const hot = h === '測定値' || h === 'したこと';
+    box(x, 145, w, 56, { fill: hot ? C.signBg : G.greenBg }); text(x + w / 2, 183, h, { size: 26, bold: true, anchor: 'middle' });
+    box(x, 201, w, 96); text(x + w / 2, v.includes('\n') ? 240 : 258, v, { size: 24, anchor: 'middle', leading: 1.35 }); x += w + 12;
+  }
+  text(600, 345, '黄色の2つは、オランダの公開データに無い項目', { size: 24, fill: C.amber, anchor: 'middle' });
+  arrow(600, 365, 600, 420, { strokeWidth: 3 });
+  text(625, 402, '次の点検が来たら、同じ車でつなぐ', { size: 25, bold: true });
+  card(40, 440, 540, 220, 'こういう問いに答えられる', '溝が2.4mmだった車は、\n1年後にどうなったか\n替えた車と様子見の車で、違いはあるか', { fill: C.greenBg, stroke: G.green, bodySize: 25 });
+  card(620, 440, 540, 220, 'アプリでは、こう変わる', '「オランダの100台」が\n「うちに来た100台」になる\n測定値ごとの数字を見せられる', { fill: C.blueBg, bodySize: 25 });
+});
+</script>
+</body>
+</html>
